@@ -31,21 +31,22 @@ The model draws on four strands of ethical and governance thinking. Exact course
 | Strand | How it informs the model |
 |---|---|
 | Justice as fairness (Rawls) | Equity is scored from the standpoint of the worst-off group, especially those at greater risk of misidentification. |
-| Contextual integrity and data protection principles | Privacy scoring reflects data minimisation, purpose limitation and storage limitation (RA 10173; GDPR Art. 5). |
-| Accountability and procedural justice | Governance options are scored on transparency, warrants and a right of appeal (GDPR Art. 5(2)). |
+| Contextual integrity and data protection principles | Privacy scoring reflects data minimisation, purpose limitation and storage limitation (RA 10173; NPC Circular 2024-02). |
+| Accountability and procedural justice | Governance options are scored on transparency, warrants and a right of appeal (NPC Circular 2024-02; ACM Code). |
 | Sustainability and intergenerational justice | Compute choices are scored on energy and environmental burden. |
 
 ## 3. Model specification
 
 ### 3.1 Decision variables
 
-| ID | Variable | Options |
-|---|---|---|
-| V1 | AI analytical capability | 4 (passive recording only → real-time facial recognition) |
-| V2 | Deployment geography | 3 (targeted hotspots → ubiquitous citywide) |
-| V3 | Data retention and sharing | 3 (24-hour edge purge → indefinite inter-agency sharing) |
-| V4 | Oversight and governance | 3 (internal discretion → public portal, warrant rule and appeal) |
-| V5 | Compute and power infrastructure | 3 (centralised GPU cloud → low-power edge with solar nodes) |
+| ID | Variable | Options | Register status |
+|---|---|---|---|
+| V1 | AI analytical capability | Basic CCTV · AI behavior analytics · Facial recognition | Registered (Privacy) |
+| V2 | Transparency | Secret · Published policy · Public dashboard + impact assessment | Registered (Privacy, Governance) |
+| V3 | Oversight | None · Internal review · Independent audit + warrant | Registered (Governance) |
+| V4 | Deployment geography | Targeted hotspots · Corridors · Citywide | Provisional |
+| V5 | Data retention and sharing | 24-hour edge purge · 30-day storage · Indefinite sharing | Provisional |
+| V6 | Compute and power infrastructure | Cloud GPU · Hybrid · Edge NPUs with solar | Provisional |
 
 ### 3.2 Consequence indicators
 
@@ -53,22 +54,19 @@ Social Equity and Non-Discrimination · Democratic Accountability · Environment
 
 ### 3.3 Scoring function
 
-Let $o = (o_1,\dots,o_5)$ be the selected options, $w_{i,o_i,k}$ the point adjustment of option $o_i$ of variable $i$ on indicator $k$, and $\delta_{j,k}$ the adjustment of interaction $j$, active when its condition $c_j(o)$ holds. The score for indicator $k$ is
+Let $o = (o_1,\dots,o_6)$ be the selected options and $R$ the set of rules. A rule $r$ fires when its variable is set to its option, contributing a vector $d_r$ over the five indicators. Interaction rules $j$ contribute $\delta_j(o)$ when their condition holds. The score for indicator $k$ is
 
-$$S_k(o) = \operatorname{clamp}_{[0,100]}\Big(50 + \sum_{i=1}^{5} w_{i,o_i,k} + \sum_{j} \mathbb{1}[c_j(o)]\,\delta_{j,k}\Big)$$
+$$S_k(o) = \operatorname{clamp}_{[0,100]}\Big(50 + \sum_{r \in R:\, o_{v(r)} = \text{opt}(r)} d_{r,k} + \sum_{j} \mathbb{1}[c_j(o)]\,\delta_{j,k}(o)\Big)$$
 
-The baseline of 50 is deliberately neutral. The function is deterministic: identical selections always produce identical scores.
+and is rounded to the nearest integer for display. The baseline of 50 is neutral. The function is deterministic.
 
 ### 3.4 Interaction rules
 
-Four interactions capture combinations that are worse (or better) than the sum of their parts:
+Interactions in the Rule Register:
 
-1. Citywide biometric matching compounds bias and chilling effects.
-2. Strong public oversight matters more at city scale.
-3. Biometric matching with no external oversight widens the accountability gap.
-4. Indefinite data sharing under internal-only oversight raises misuse risk.
-
-Each rule, with its evidence, weight rationale, applied course concept and rule-specific assumption, is documented on the **How the Model Works** page.
+- **I1:** Facial recognition AND no oversight → Governance −10 (grade A; Buolamwini & Gebru 2018; NIST IR 8280).
+- **I3:** Transparency AND oversight → Governance +10 × (t/2) × (o/2), with t and o each 0–2 (grade C).
+- **I2, I4, I5:** pending in the register.
 
 ### 3.5 Ethical explanation layer
 
@@ -76,7 +74,9 @@ For every selected option the simulator reports who gains, who loses and the val
 
 ## 4. Methodology and evidence base
 
-Weights are ordinal expert judgements (roughly ±2 minor, ±6 moderate, ±10 or more strong), informed by the sources listed below. They are not estimated from data. Evidence is tracked rule by rule in `docs/rule-register-sources.md`, and each rule is marked verified or unverified. Until a rule is verified, its weight should be read as a placeholder.
+The model is driven by a **Rule Register**: each rule has an ID, an IF condition, a THEN effect, a rationale (*Because*), sources, an evidence grade (A, B or C), an assumption, a limitation and an owner. Rules are tagged by layer and indicator (for example `L1-P-AN2` is a Layer 1 Privacy rule on Analytics, and `L1-G-OVR2` a Layer 1 Governance rule on Oversight). The full register is in [`docs/rule-register-sources.md`](docs/rule-register-sources.md), which is generated from the same data the simulator uses, so the documentation and the code cannot drift apart.
+
+Point values are ordinal group judgements informed by the cited law, regulation, professional codes and empirical studies. Rules prefixed `PV-` are **provisional**: they cover variables and indicators the register does not address yet and must not be read as verified evidence.
 
 ## 5. Limitations and threats to validity
 
@@ -96,12 +96,12 @@ smart-city-surveillance-simulator/
 │   ├── methodology.html        Rules, interactions, assumptions and limitations
 │   └── ai-attribution.html     References, AI use declaration, contributions
 ├── engine/
-│   └── scoring.js              Variables, weights, interactions, deterministic scorer
+│   └── scoring.js              Rule Register data, interactions, deterministic scorer
 ├── assets/
 │   ├── css/style.css           Shared styles
 │   └── media/                  Images and other media
 └── docs/
-    ├── rule-register-sources.md  Evidence tracker for each rule
+    ├── rule-register-sources.md  Rule Register: IF/THEN, sources, grade, assumptions
     ├── ai-usage-log.md           Running log of AI use
     └── meeting-notes.md          Group meeting notes
 ```
@@ -123,7 +123,7 @@ A local server is recommended so that all pages load consistently.
 ## 8. Reproducibility and verification
 
 - The scoring engine has no randomness and no network calls, so any reported result can be reproduced by loading the same selections.
-- With the default selections the model returns Equity 67, Accountability 72, Sustainability 58, Privacy 56 and Safety 53.
+- With the default selections (Basic CCTV, published policy, internal review, corridors, 30-day storage, hybrid compute) the model returns Equity 51, Governance 66, Sustainability 46, Privacy 48 and Safety 54.
 - Every weight lives in a single file (`engine/scoring.js`), which makes changes easy to review in pull requests.
 
 ## 9. Declaration of AI use
@@ -134,22 +134,27 @@ Generative AI tools were used in this project. A first prototype was produced wi
 
 | Member | GitHub | Contribution |
 |---|---|---|
-| Clyde Justine Nate | [GlitchClyde](https://github.com/GlitchClyde) | [Contribution] |
-| Dean Reight Billedo | [deanbilledo](https://github.com/deanbilledo) | [Contribution] |
-| Rizahtin Camama | [rzbngkr-hub](https://github.com/rzbngkr-hub) | [Contribution] |
-| Jeezrel Sumulat | [x0Jezreel0X](https://github.com/x0Jezreel0X) | [Contribution] |
-| Francis Gamo | francisgamo(https://github.com/francisgamo)| [Contribution] |
+| Clyde Justine Nate | [GlitchClyde](https://github.com/GlitchClyde) | [Leader / QA / Video] |
+| Dean Reight Billedo | [deanbilledo](https://github.com/deanbilledo) | [Model Designer] |
+| Rizahtin Camama | [rzbngkr-hub](https://github.com/rzbngkr-hub) | [Evidence and Ethics Researcher] |
+| Jeezrel Sumulat | [x0Jezreel0X](https://github.com/x0Jezreel0X) | [Developer] |
+| Francis Gamo | [francisgamo](https://github.com/francisgamo)| [Content, UX] |
 
 ## 11. References
 
-Verify each entry against the original source before submission.
+Verify each entry and section number against the original before submission. Links are on the site's References page.
 
-- Buolamwini, J., & Gebru, T. (2018). Gender Shades: Intersectional accuracy disparities in commercial gender classification. *Proceedings of Machine Learning Research, 81*, 77–91.
-- Grother, P., Ngan, M., & Hanaoka, K. (2019). *Face Recognition Vendor Test (FRVT) Part 3: Demographic Effects* (NIST IR 8280). National Institute of Standards and Technology.
-- Welsh, B. C., & Farrington, D. P. (2009). Public area CCTV and crime prevention: An updated systematic review and meta-analysis. *Justice Quarterly, 26*(4), 716–745.
+- Republic Act No. 10173, Data Privacy Act of 2012.
+- National Privacy Commission. Circular No. 2024-02 (CCTV Systems); Advisory No. 2024-04 (Guidelines on AI); Advisory Opinion No. 2023-025; Advisory No. 2017-03.
+- Supreme Court of the Philippines. Rule on the Writ of Habeas Data (A.M. No. 08-1-16-SC).
+- Republic Act No. 11934 (SIM Registration Act).
+- European Union. Artificial Intelligence Act, Regulation (EU) 2024/1689, Art. 5.
+- City and County of San Francisco (2019). Surveillance Ordinance, Administrative Code.
+- Association for Computing Machinery. ACM Code of Ethics and Professional Conduct.
+- Buolamwini, J., & Gebru, T. (2018). Gender Shades. *Proceedings of Machine Learning Research, 81*, 77–91.
+- Grother, P., Ngan, M., & Hanaoka, K. (2019). *Face Recognition Vendor Test Part 3: Demographic Effects* (NIST IR 8280).
+- Welsh, B. C., & Farrington, D. P. (2009). Public area CCTV and crime prevention. *Justice Quarterly, 26*(4), 716–745.
 - Strubell, E., Ganesh, A., & McCallum, A. (2019). Energy and policy considerations for deep learning in NLP. *Proceedings of ACL 2019*.
-- Republic of the Philippines. Republic Act No. 10173, Data Privacy Act of 2012.
-- European Union. Regulation (EU) 2016/679 (General Data Protection Regulation).
 
 ## 12. License
 
