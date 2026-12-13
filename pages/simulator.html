@@ -1,45 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Simulator</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
-  </head>
-  <body>
-<header>
-  <span class="brand">IS 201 · Smart City Surveillance Ethics Simulator</span>
-  <nav aria-label="Main"><a href="../index.html">1. Home</a>
-    <a href="../pages/simulator.html" class="on">2. Simulator</a>
-    <a href="../pages/methodology.html">3. How the Model Works</a>
-    <a href="../pages/ai-attribution.html">4. References, AI Use &amp; Contributions</a>
-  </nav>
-</header>
-<main>
-  <h1>Policy &amp; System Architecture Simulator</h1>
-<p class="lead">Adjust the five deployment decisions below. Scores start at a neutral baseline of <strong>50</strong> (clamped 0–100) and update automatically based on individual rules and cross-variable interactions.</p>
-<div class="card presets" id="presets">
-  <strong>Load Preset Scenarios:</strong>
-</div>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulator</title><link rel="stylesheet" href="../assets/css/style.css"></head><body>
+<header><span class="brand">IS 201 · Smart City Surveillance Ethics Simulator</span><nav aria-label="Main"><a href="../index.html">1. Home</a><a href="../pages/simulator.html" class="on">2. Simulator</a><a href="../pages/methodology.html">3. How the Model Works</a><a href="../pages/ai-attribution.html">4. References, AI Use &amp; Contributions</a></nav></header>
+<main><h1>Policy &amp; System Architecture Simulator</h1>
+<p class="lead">Adjust the six deployment decisions below. Scores start at a neutral baseline of <strong>50</strong> (clamped 0–100) and update automatically based on individual rules and cross-variable interactions.</p>
+<div class="card presets" id="presets"><strong>Load Preset Scenarios:</strong></div>
 <div class="grid">
-<section class="card">
-  <h2>1. System &amp; Policy Decisions</h2>
-  <div id="controls">
-  </div>
-</section>
-<section class="card">
-  <h2>2. Consequence Indicators (0–100)</h2>
-  <div id="inds">
-  </div>
+<section class="card"><h2>1. System &amp; Policy Decisions</h2><div id="controls"></div></section>
+<section class="card"><h2>2. Consequence Indicators (0–100)</h2><div id="inds"></div>
 <svg id="radar" viewBox="0 0 420 300" role="img" aria-label="Radar chart of the five indicators" width="100%"></svg></section></div>
 <section class="card" style="margin-top:20px"><h2>3. Ethical Explanation: Who Gains, Who Loses</h2>
 <p class="note">Updates with your choices. Each card names the value being traded off.</p>
 <div class="cols" id="explain" aria-live="polite"></div>
-<h3>Interaction effects</h3>
-  <ul id="trace" class="note"></ul>
-</section>
-<p class="note">Weights are hypothetical placeholders pending Rule Register verification.</p>
-</main>
+<h3>Interaction effects</h3><ul id="trace" class="note"></ul></section>
+<p class="note">Rules with IDs starting L1- or I come from the group's Rule Register; PV- rules are provisional. All weights remain hypothetical.</p></main>
 <script src="../engine/scoring.js"></script>
 <script>
 const E = Engine, sel = [...E.DEFAULT], $ = id => document.getElementById(id);
@@ -70,8 +42,9 @@ function render() {
   scores.forEach((v, k) => { $("n" + k).textContent = v + " / 100"; $("n" + k).style.color = color(v);
     $("b" + k).style.width = v + "%"; $("b" + k).style.background = color(v); });
   radar(scores);
-  $("explain").innerHTML = E.VARIABLES.map((v, i) => { const o = v.options[sel[i]];
-    return `<div class="xp"><b>${v.id} · ${o[0]}</b><div class="v">Trade-off: ${v.value}</div><div><span class="g">Gains:</span> ${o[2]}</div><div><span class="l">Loses:</span> ${o[3]}</div></div>`; }).join("");
+  const f = E.fired(sel);
+  $("explain").innerHTML = E.VARIABLES.map((v, i) => { const o = v.options[sel[i]], ids = f[i].map(r => r.id).join(", ") || "none";
+    return `<div class="xp"><b>${v.id} · ${o[0]}</b><div class="v">Trade-off: ${v.value}</div><div><span class="g">Gains:</span> ${o[1]}</div><div><span class="l">Loses:</span> ${o[2]}</div><div class="note">Rules applied: ${ids}</div></div>`; }).join("");
   $("trace").innerHTML = trace.length ? trace.map(t => `<li>${t}</li>`).join("") : "<li>No interaction effects are active for this combination.</li>";
 }
 render();
