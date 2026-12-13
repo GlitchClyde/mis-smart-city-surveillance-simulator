@@ -1,47 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>How the Model Works</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
-  </head>
-  <body>
-<header>
-  <span class="brand">IS 201 · Smart City Surveillance Ethics Simulator</span>
-  <nav aria-label="Main">
-    <a href="../index.html">1. Home</a>
-    <a href="../pages/simulator.html">2. Simulator</a>
-    <a href="../pages/methodology.html" class="on">3. How the Model Works</a>
-    <a href="../pages/ai-attribution.html">4. References, AI Use &amp; Contributions</a>
-  </nav>
-</header>
-<main class="wide">
-  <h1>How the Model Works</h1>
-<p class="lead">Every indicator starts at 50. Each decision adds or subtracts points, interactions add extra adjustments for certain combinations, and the final scores are clamped to 0–100. The engine is deterministic: the same choices always give the same scores.</p>
-<h2>Rules and their justification</h2>
-<p class="note">Columns show points added to: Equity, Accountability, Sustainability, Privacy, Safety. Weights are ordinal judgments (about ±2 minor, ±6 moderate, ±10 or more strong), not measured values.</p>
-<div id="rules"></div>
-<h2>Interactions</h2><div id="inter"></div>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How the Model Works</title><link rel="stylesheet" href="../assets/css/style.css"></head><body>
+<header><span class="brand">IS 201 · Smart City Surveillance Ethics Simulator</span><nav aria-label="Main"><a href="../index.html">1. Home</a><a href="../pages/simulator.html">2. Simulator</a><a href="../pages/methodology.html" class="on">3. How the Model Works</a><a href="../pages/ai-attribution.html">4. References, AI Use &amp; Contributions</a></nav></header>
+<main class="wide"><h1>How the Model Works</h1>
+<p class="lead">Every indicator starts at 50. Each selected option fires rules that add or subtract points, interaction rules add adjustments for certain combinations, and scores are clamped to 0–100 and rounded. The engine is deterministic: the same choices always give the same scores. The rules below are the group's <strong>Rule Register</strong>; the same table is in <code>docs/rule-register-sources.md</code>.</p>
+<h2>Grade key</h2>
+<p class="note todo">Our reading of the grades; the group should confirm. A = empirical study evidence. B = law, regulation or professional code. C = guidance or reasoned inference with weaker direct support.</p>
+<h2>Rule Register</h2>
+<div class="tablewrap"><table id="reg"></table></div>
+<h2>Interactions</h2>
+<div class="tablewrap"><table id="inter"></table></div>
+<p class="note" id="pending"></p>
+<h2>How weights were set</h2>
+<p class="todo">[Group to confirm] Point values are ordinal judgements scaled to the size of the documented harm or protection. For example, facial recognition (-25) is about twice behavior analytics (-12) on privacy because it identifies a person directly rather than inferring behavior, and independent audit plus warrant (+20) is the strongest governance rule because it adds an outside check. Course concepts applied: [add the IS 201 concept each rule rests on].</p>
+<h2>Provisional rules</h2>
+<p class="note">These cover indicators and variables the Register does not address yet. They are placeholders, not verified evidence.</p>
+<div class="tablewrap"><table id="prov"></table></div>
 <h2>Model-wide assumptions and limitations</h2>
 <ul>
-<li><strong>Simplifications.</strong> Five variables and five indicators cannot capture local law, culture, budget or technical quality. Effects are added together, so real feedback loops are left out.</li>
-<li><strong>Whose perspectives may be missed.</strong> People with disabilities, children, migrants, informal workers and communities that distrust police may experience surveillance differently from the groups named here.</li>
-<li><strong>Hypothetical values.</strong> All weights are placeholders, chosen from the literature cited but not fitted to data. Different value systems would rank the trade-offs differently; for example, a strong safety-first view would weight Safety Efficacy higher.</li>
-<li><strong>Evidence limits.</strong> Studies used come from other settings and may not hold in this city. Safety effects in particular are contested.</li>
-<li><strong>Not a recommendation.</strong> Scores support discussion and are not a policy verdict.</li>
-</ul>
-</main>
+<li><strong>Simplifications.</strong> Six variables and five indicators cannot capture local law, budget, culture or technical quality. Effects are added together apart from the interactions, so feedback loops are left out.</li>
+<li><strong>Whose perspectives may be missed.</strong> People with disabilities, children, migrants and communities that distrust police may experience surveillance differently. Benchmarks used for facial recognition lacked representative Philippine cohorts.</li>
+<li><strong>Hypothetical values.</strong> Weights are group judgements, not fitted to data. A safety-first view would weight Public Safety Efficacy higher.</li>
+<li><strong>Register coverage.</strong> Only Analytics, Transparency and Oversight are fully registered so far, and only for the Privacy and Governance indicators.</li>
+<li><strong>Not a recommendation.</strong> Scores support discussion and are not a policy verdict.</li></ul></main>
 <script src="../engine/scoring.js"></script>
 <script>
-const E = Engine, H = ["Equity", "Account.", "Sustain.", "Privacy", "Safety"];
-const sg = n => (n > 0 ? "+" : "") + n;
-const row = (d) => d.map(n => `<td class="n">${sg(n)}</td>`).join("");
-const dl = r => `<dl><dt>What it does</dt><dd>${r.does}</dd><dt>Evidence or ethical reasoning</dt><dd>${r.evidence}</dd><dt>Why this weight</dt><dd>${r.weight}</dd><dt>Course concept applied</dt><dd>${r.concept}</dd><dt>Rule-specific assumption</dt><dd>${r.assumption}</dd></dl>`;
-document.getElementById("rules").innerHTML = E.VARIABLES.map(v => `<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">${v.id} · ${v.name}</h3>
-<div class="tablewrap"><table><tr><th>Option</th>${H.map(h => `<th>${h}</th>`).join("")}</tr>${v.options.map(o => `<tr><td>${o[0]}</td>${row(o[1])}</tr>`).join("")}</table></div>
-${dl({ does: v.rule.why, evidence: v.rule.evidence, weight: v.rule.weight, concept: v.rule.concept, assumption: v.rule.assumption })}</div>`).join("");
-document.getElementById("inter").innerHTML = E.INTERACTIONS.map((x, i) => `<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Interaction ${i + 1} · ${x[2]}</h3>
-<div class="tablewrap"><table><tr>${H.map(h => `<th>${h}</th>`).join("")}</tr><tr>${row(x[1])}</tr></table></div>
-${dl({ does: x[3], evidence: x[4], weight: x[5], concept: x[6], assumption: x[7] })}</div>`).join("");
+const E = Engine, sg = n => (n > 0 ? "+" : "") + n;
+const link = s => `<a href="${s[1]}">${s[0]}</a>`, srcs = a => a.map(link).join("<br>");
+const ifs = r => E.VARIABLES[r.v].name + ": " + E.VARIABLES[r.v].options[r.o][0];
+const th = h => `<tr>${h.map(x => `<th>${x}</th>`).join("")}</tr>`;
+const reg = E.RULES.filter(r => r.st === "register");
+document.getElementById("reg").innerHTML = th(["Rule ID", "IF", "THEN", "Because", "Source", "Grade", "Assumption", "Limitation", "Owner"]) +
+  reg.map(r => `<tr><td>${r.id}</td><td>${r.ifT}</td><td>${E.INDICATORS[r.ind].short} ${r.pts === 0 ? "0 (baseline)" : sg(r.pts)}</td><td>${r.because}</td><td>${srcs(r.src)}</td><td class="n">${r.grade}</td><td>${r.assume}</td><td>${r.limit}</td><td class="todo">${r.owner || "[assign]"}</td></tr>`).join("");
+document.getElementById("inter").innerHTML = th(["Rule ID", "IF", "THEN", "Because", "Source", "Grade", "Assumption", "Limitation", "Owner"]) +
+  E.INTERACTIONS.map(x => `<tr><td>${x.id}</td><td>${x.ifT}</td><td>${x.then}</td><td>${x.because}</td><td>${srcs(x.src)}</td><td class="n">${x.grade}</td><td>${x.assume}</td><td>${x.limit}</td><td class="todo">[assign]</td></tr>`).join("");
+document.getElementById("pending").textContent = "Not yet in the Register: " + E.PENDING.join("; ") + ".";
+document.getElementById("prov").innerHTML = th(["Rule ID", "IF", "THEN (Equity, Gov., Sustain., Privacy, Safety)", "Reason"]) +
+  E.RULES.filter(r => r.st === "provisional").map(r => `<tr><td>${r.id}</td><td>${ifs(r)}</td><td>${r.d.map(sg).join(", ")}</td><td>${r.because}</td></tr>`).join("");
 </script></body></html>
