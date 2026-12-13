@@ -1,0 +1,15 @@
+{
+  "version": "0.1-draft",
+  "note": "All weights are hypothetical placeholders until verified in the Rule Register.",
+  "rules": [
+    {
+      "id": "R001",
+      "title": "Example rule: facial recognition in public spaces",
+      "layer": 1,
+      "weight": 0.0,
+      "evidence": [],
+      "legal_basis": [],
+      "verified": false
+    }
+  ]
+}
