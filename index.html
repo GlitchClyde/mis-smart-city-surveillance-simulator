@@ -1,17 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart City Surveillance Ethics Simulator</title>
-</head>
-<body>
-  <h1>Smart City Surveillance Ethics Simulator</h1>
-  <p>IS 201 Final Project: AI cameras across public spaces for public safety.</p>
-  <nav>
-    <a href="pages/simulator.html">Simulator</a> |
-    <a href="pages/methodology.html">Methodology</a> |
-    <a href="pages/ai-attribution.html">AI Attribution</a>
+  <head><meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Smart City Surveillance Ethics Simulator</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+  </head>
+  <body>
+<header>
+  <span class="brand">IS 201 · Smart City Surveillance Ethics Simulator</span>
+  <nav aria-label="Main"><a href="index.html" class="on">1. Home</a>
+    <a href="pages/simulator.html">2. Simulator</a>
+    <a href="pages/methodology.html">3. How the Model Works</a>
+    <a href="pages/ai-attribution.html">4. References, AI Use &amp; Contributions</a>
   </nav>
-</body>
-</html>
+</header>
+<main class="prose"><h1>Smart City Surveillance Ethics Simulator</h1>
+<p class="lead">IS 201 Final Project · Technology and Society Ethics Simulator</p>
+<h2>Our group</h2>
+<p><strong class="todo">[Group name]</strong></p>
+<ul>
+  <li class="todo">[Full name] (GitHub: GlitchClyde)</li>
+  <li class="todo">[Full name] (GitHub: deanbilledo)</li>
+  <li class="todo">[Full name] (GitHub: rzbngkr-hub)</li>
+  <li class="todo">[Full name] (GitHub: x0Jezreel0X)</li>
+  <li class="todo">Francis Gamo (GitHub: francisgamo)</li>
+</ul>
+<h2>Scenario overview</h2>
+<h3>Context</h3>
+<p>A city is considering AI-enabled cameras across its public spaces to improve public safety. The system could detect crowds, behaviour or faces, store footage for different lengths of time, and run on very different computing and power set-ups. Each choice changes who is protected, who is watched, and who pays the cost.</p>
+<h3>Societal significance</h3>
+<p>Public cameras sit where safety, privacy, fairness and democratic control meet. Studies of facial recognition show unequal error rates across groups, evidence that cameras reduce crime is mixed, and large-scale computing has an energy cost. The decision is political and ethical, not only technical.</p>
+<h3>Affected stakeholders</h3>
+<ul><li>Residents and everyday users of public space</li>
+  <li>Groups at higher risk of misidentification or over-policing</li>
+  <li>Police and emergency responders</li>
+  <li>City officials, oversight bodies and courts</li>
+  <li>Technology vendors and data operators</li>
+  <li>The environment and future generations</li>
+</ul>
+<p>
+  <a href="pages/simulator.html">
+  <button>Open the simulator</button>
+  </a>
+</p>
+<h2>Presentation and demo</h2>
+<div class="video" id="video">
+  <span>Video will be embedded here.</span>
+</div>
+<p class="note">All weights are hypothetical placeholders. This is a classroom model, not a policy recommendation.</p>
+</main>
+<script>
+// Paste your YouTube video ID here (the part after v= in the link). Public or unlisted both work.
+const VIDEO_ID = "";
+if (VIDEO_ID) document.getElementById("video").innerHTML =
+  `<iframe src="https://www.youtube-nocookie.com/embed/${VIDEO_ID}" title="Group presentation and demo" allowfullscreen></iframe>`;
+</script></body></html>
