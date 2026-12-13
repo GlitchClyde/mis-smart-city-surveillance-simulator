@@ -138,7 +138,7 @@ Generative AI tools were used in this project. A first prototype was produced wi
 | Dean Reight Billedo | [deanbilledo](https://github.com/deanbilledo) | [Contribution] |
 | Rizahtin Camama | [rzbngkr-hub](https://github.com/rzbngkr-hub) | [Contribution] |
 | Jeezrel Sumulat | [x0Jezreel0X](https://github.com/x0Jezreel0X) | [Contribution] |
-| Francis Gamo | francisgamo | [Contribution] |
+| Francis Gamo | francisgamo(https://github.com/francisgamo)| [Contribution] |
 
 ## 11. References
 
