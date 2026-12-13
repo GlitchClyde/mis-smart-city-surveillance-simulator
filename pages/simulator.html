@@ -1,12 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Simulator</title>
-</head>
-<body>
-  <h1>Simulator</h1>
-  <p>Coming soon.</p>
-  <a href="../index.html">Back to Home</a>
-</body>
-</html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Simulator</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+  </head>
+  <body>
+<header>
+  <span class="brand">IS 201 · Smart City Surveillance Ethics Simulator</span>
+  <nav aria-label="Main"><a href="../index.html">1. Home</a>
+    <a href="../pages/simulator.html" class="on">2. Simulator</a>
+    <a href="../pages/methodology.html">3. How the Model Works</a>
+    <a href="../pages/ai-attribution.html">4. References, AI Use &amp; Contributions</a>
+  </nav>
+</header>
+<main>
+  <h1>Policy &amp; System Architecture Simulator</h1>
+<p class="lead">Adjust the five deployment decisions below. Scores start at a neutral baseline of <strong>50</strong> (clamped 0–100) and update automatically based on individual rules and cross-variable interactions.</p>
+<div class="card presets" id="presets">
+  <strong>Load Preset Scenarios:</strong>
+</div>
+<div class="grid">
+<section class="card">
+  <h2>1. System &amp; Policy Decisions</h2>
+  <div id="controls">
+  </div>
+</section>
+<section class="card">
+  <h2>2. Consequence Indicators (0–100)</h2>
+  <div id="inds">
+  </div>
+<svg id="radar" viewBox="0 0 420 300" role="img" aria-label="Radar chart of the five indicators" width="100%"></svg></section></div>
+<section class="card" style="margin-top:20px"><h2>3. Ethical Explanation: Who Gains, Who Loses</h2>
+<p class="note">Updates with your choices. Each card names the value being traded off.</p>
+<div class="cols" id="explain" aria-live="polite"></div>
+<h3>Interaction effects</h3>
+  <ul id="trace" class="note"></ul>
+</section>
+<p class="note">Weights are hypothetical placeholders pending Rule Register verification.</p>
+</main>
+<script src="../engine/scoring.js"></script>
+<script>
+const E = Engine, sel = [...E.DEFAULT], $ = id => document.getElementById(id);
+const color = v => v >= 60 ? "var(--green)" : v >= 40 ? "var(--amber)" : "var(--red)";
+E.VARIABLES.forEach((v, i) => {
+  $("controls").insertAdjacentHTML("beforeend",
+    `<label for="s${i}">${v.id} · ${v.name}</label><select id="s${i}">${v.options.map((o, j) => `<option value="${j}">${o[0]}</option>`).join("")}</select>`);
+  $("s" + i).onchange = e => { sel[i] = +e.target.value; render(); };
+});
+Object.keys(E.PRESETS).forEach(n => {
+  const b = document.createElement("button"); b.textContent = n;
+  b.onclick = () => { sel.splice(0, 5, ...E.PRESETS[n]); render(); };
+  $("presets").appendChild(b);
+});
+E.INDICATORS.forEach((d, k) => $("inds").insertAdjacentHTML("beforeend",
+  `<div class="ind"><div class="row"><span>${d.name} <small>(${d.tag})</small></span><span id="n${k}"></span></div><div class="bar"><i id="b${k}"></i></div></div>`));
+function radar(sc) {
+  const cx = 210, cy = 160, R = 100, pt = (k, r) => { const a = -Math.PI / 2 + k * 2 * Math.PI / 5; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  let s = "";
+  [25, 50, 75, 100].forEach(l => { s += `<polygon points="${[0,1,2,3,4].map(k => pt(k, R * l / 100).join(",")).join(" ")}" fill="none" stroke="#2c3b52"/><text x="${cx + 4}" y="${cy - R * l / 100 + 11}" fill="#9fb0c6">${l}</text>`; });
+  [0,1,2,3,4].forEach(k => { const [x, y] = pt(k, R + 18); s += `<line x1="${cx}" y1="${cy}" x2="${pt(k, R)[0]}" y2="${pt(k, R)[1]}" stroke="#2c3b52"/><text x="${x}" y="${y}" text-anchor="middle">${E.INDICATORS[k].axis}</text>`; });
+  s += `<polygon points="${sc.map((v, k) => pt(k, R * v / 100).join(",")).join(" ")}" fill="rgba(56,189,248,.25)" stroke="#38bdf8" stroke-width="2"/>`;
+  $("radar").innerHTML = s;
+}
+function render() {
+  sel.forEach((o, i) => $("s" + i).value = o);
+  const { scores, trace } = E.compute(sel);
+  scores.forEach((v, k) => { $("n" + k).textContent = v + " / 100"; $("n" + k).style.color = color(v);
+    $("b" + k).style.width = v + "%"; $("b" + k).style.background = color(v); });
+  radar(scores);
+  $("explain").innerHTML = E.VARIABLES.map((v, i) => { const o = v.options[sel[i]];
+    return `<div class="xp"><b>${v.id} · ${o[0]}</b><div class="v">Trade-off: ${v.value}</div><div><span class="g">Gains:</span> ${o[2]}</div><div><span class="l">Loses:</span> ${o[3]}</div></div>`; }).join("");
+  $("trace").innerHTML = trace.length ? trace.map(t => `<li>${t}</li>`).join("") : "<li>No interaction effects are active for this combination.</li>";
+}
+render();
+</script></body></html>
