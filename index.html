@@ -1,37 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Smart City Surveillance Ethics Simulator</title>
+    <link rel="icon" type="image/png" href="assets/media/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
   </head>
   <body>
-<header>
-  <span class="brand">IS 201 · Smart City Surveillance Ethics Simulator</span>
-  <nav aria-label="Main"><a href="index.html" class="on">1. Home</a>
+<header class="top">
+  <a class="brand" href="index.html">
+    <img src="assets/media/logo-mark.png" alt="Smart City logo">
+    <span>Smart City <b>Ethics Simulator</b>
+    </span>
+  </a>
+  <nav aria-label="Main">
+    <a href="index.html" class="on">1. Home</a>
     <a href="pages/simulator.html">2. Simulator</a>
     <a href="pages/methodology.html">3. How the Model Works</a>
-    <a href="pages/ai-attribution.html">4. References, AI Use &amp; Contributions</a>
+    <a href="pages/ai-attribution.html">4. References &amp; AI Use</a>
   </nav>
 </header>
 <main class="prose"><h1>Smart City Surveillance Ethics Simulator</h1>
 <p class="lead">IS 201 Final Project · Technology and Society Ethics Simulator</p>
+
 <h2>Our group</h2>
-<p><strong class="todo">[Group name]</strong></p>
-<ul>
-  <li class="todo">[Full name] (GitHub: GlitchClyde)</li>
+<div class="card"><p><strong class="todo">ETechs</strong></p>
+<ul class="clean">
+  <li class="todo">Clyde Justine C. Nate (GitHub: GlitchClyde)</li>
   <li class="todo">Dean Reight F. Billedo (GitHub: deanbilledo)</li>
-  <li class="todo">[Full name] (GitHub: rzbngkr-hub)</li>
-  <li class="todo">[Full name] (GitHub: x0Jezreel0X)</li>
+  <li class="todo">Rizahtin Canama (GitHub: rzbngkr-hub)</li>
+  <li class="todo">Jeezrel Sumulat (GitHub: x0Jezreel0X)</li>
   <li class="todo">Francis Gamo (GitHub: francisgamo)</li>
 </ul>
+</div>
+  
 <h2>Scenario overview</h2>
 <h3>Context</h3>
 <p>A city is considering AI-enabled cameras across its public spaces to improve public safety. The system could detect crowds, behaviour or faces, store footage for different lengths of time, and run on very different computing and power set-ups. Each choice changes who is protected, who is watched, and who pays the cost.</p>
 <h3>Societal significance</h3>
 <p>Public cameras sit where safety, privacy, fairness and democratic control meet. Studies of facial recognition show unequal error rates across groups, evidence that cameras reduce crime is mixed, and large-scale computing has an energy cost. The decision is political and ethical, not only technical.</p>
 <h3>Affected stakeholders</h3>
-<ul><li>Residents and everyday users of public space</li>
+<ul>
+  <li>Residents and everyday users of public space</li>
   <li>Groups at higher risk of misidentification or over-policing</li>
   <li>Police and emergency responders</li>
   <li>City officials, oversight bodies and courts</li>
@@ -43,6 +57,7 @@
   <button>Open the simulator</button>
   </a>
 </p>
+  
 <h2>Presentation and demo</h2>
 <div class="video" id="video">
   <span>Video will be embedded here.</span>
@@ -51,7 +66,15 @@
 </main>
 <script>
 // Paste your YouTube video ID here (the part after v= in the link). Public or unlisted both work.
+
+const E = window.Engine;
+document.querySelector('[data-s="vars"]').textContent = E.VARIABLES.length;
+document.querySelector('[data-s="ind"]').textContent = E.INDICATORS.length;
+document.querySelector('[data-s="rules"]').textContent = E.RULES.filter(r => r.st === "register").length + E.INTERACTIONS.length;
+  
 const VIDEO_ID = "";
 if (VIDEO_ID) document.getElementById("video").innerHTML =
   `<iframe src="https://www.youtube-nocookie.com/embed/${VIDEO_ID}" title="Group presentation and demo" allowfullscreen></iframe>`;
-</script></body></html>
+</script>
+<footer><img src="assets/media/logo.png" alt="Smart City"><span>IS 201 · Smart City Surveillance Ethics Simulator · All weights are hypothetical placeholders for classroom discussion.</span></footer><script src="assets/js/main.js"></script></body></html>
+
