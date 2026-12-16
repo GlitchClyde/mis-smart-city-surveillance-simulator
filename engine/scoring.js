@@ -79,6 +79,8 @@
   const PROV = [
     ["PV-AN1", 0, 1, [-4, 0, -2, 0, 6], "Behavior detection can misread some groups, needs more compute, and gives real-time alerts."],
     ["PV-AN2", 0, 2, [-18, 0, -6, 0, 12], "Higher error rates for some groups (Buolamwini & Gebru 2018; NIST IR 8280); heavy compute; strongest identification capability."],
+    ["PV-TRN0", 1, 0, [0, 0, 0, 0, 4], "Operating in secret preserves the element of surprise, so offenders cannot plan around camera locations or detection methods."],
+    ["PV-TRN2", 1, 2, [0, 0, 0, 0, -5], "Publishing coverage maps and detection methods lets offenders adapt and avoid monitored areas (displacement)."],
     ["PV-OVR0", 2, 0, [-4, 0, 0, 0, 1], "Without outside review, unequal enforcement goes unchecked; operators act faster."],
     ["PV-OVR2", 2, 2, [4, 0, 0, 0, -2], "Independent review reduces unequal enforcement; may delay urgent cases (limitation of L1-G-OVR2)."],
     ["PV-GEO0", 3, 0, [4, 0, 4, 6, -4], "Court-approved hotspots limit monitoring of ordinary residents but leave other areas uncovered."],
