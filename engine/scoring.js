@@ -88,7 +88,7 @@
     ["PV-GEO2", 3, 2, [-2, 0, -6, -8, 6], "Citywide coverage raises chilling effects and compute load; CCTV evidence on crime is mixed (Welsh & Farrington 2009)."],
     ["PV-RET0", 4, 0, [4, 0, 3, 8, -4], "Short retention minimises data held (data minimisation under RA 10173)."],
     ["PV-RET1", 4, 1, [0, 0, -2, -4, 1], "Thirty-day storage adds breach exposure with warranted access."],
-    ["PV-RET2", 4, 2, [-10, 0, -6, -18, 5], "Indefinite retention and sharing raise profiling, breach and misuse risk."],
+    ["PV-RET2", 4, 2, [-10, 0, -6, -14, 5], "Indefinite retention and sharing raise profiling, breach and misuse risk."],
     ["PV-CMP0", 5, 0, [0, 0, -12, -2, 2], "Centralized GPU compute has a larger energy footprint."],
     ["PV-CMP2", 5, 2, [1, 0, 14, 4, -2], "Edge inference on solar power cuts energy use; accuracy ceiling is lower."]
   ];
@@ -102,9 +102,18 @@
       src: [S.gs, S.nist], grade: "A", assume: "Facial recognition technology (FRT) is not validated locally.", limit: "Reference datasets used in benchmarks lacked representative Philippine cohorts.", note: "Biometric matching with no outside check" },
     { id: "I3", test: s => s[1] > 0 && s[2] > 0, vec: s => [0, 10 * (s[1] / 2) * (s[2] / 2), 0, 0, 0], ifT: "Transparency AND Oversight (t, o each 0-2)", then: "Governance +10 x (t/2) x (o/2)",
       because: "A public dashboard and impact assessments, together with independent auditor verification and enforcement, demonstrate accountability.",
-      src: [S.n17, S.n16, S.sford], grade: "C", assume: "Auditors review assessment data.", limit: "[Group to complete]", note: "Transparency and oversight reinforce each other" }
+      src: [S.n17, S.n16, S.sford], grade: "C", assume: "Auditors review assessment data.", limit: "[Group to complete]", note: "Transparency and oversight reinforce each other" },
+    { id: "I2", test: s => s[0] === 2 && s[4] === 2, vec: () => [0, 0, 0, -10, 0], ifT: "Analytics = Facial Recognition AND Retention = Indefinite Retention & Inter-Agency Sharing", then: "Privacy -10",
+      because: "Facial templates are biometric identifiers that cannot be changed if leaked. Keeping them indefinitely and sharing them across agencies multiplies breach, profiling and misuse risk beyond the separate effects of each choice, and conflicts with the data-minimisation and proportionality principles.",
+      src: [S.dpa, S.cctv, S.ai], grade: "B", assume: "Biometric templates, not only raw footage, are retained and shared.", limit: "The -10 is a hypothetical weight. Real exposure depends on encryption and access controls, which the model does not represent.", note: "Biometric data kept forever and shared" },
+    { id: "I4", test: s => s[2] === 0 && s[4] === 2, vec: () => [0, -10, 0, 0, 0], ifT: "Oversight = None AND Retention = Indefinite Retention & Inter-Agency Sharing", then: "Governance -10",
+      because: "Without oversight, indefinitely retained and shared footage can drift to purposes it was never collected for (function creep), and no one is positioned to detect or stop the reuse. This conflicts with the purpose-limitation and proportionality principles.",
+      src: [S.dpa, S.cctv, S.acm], grade: "B", assume: "Shared data can be reused by receiving agencies for new purposes.", limit: "The -10 is a hypothetical weight. Strong data-sharing agreements could limit reuse even without a dedicated oversight body.", note: "Unchecked data sharing invites function creep" },
+    { id: "I5", test: s => s[3] === 2 && s[5] === 0, vec: () => [0, 0, -8, 0, 0], ifT: "Geography = Ubiquitous Citywide Coverage AND Infrastructure = Centralized Cloud GPU Datacenter", then: "Sustainability -8",
+      because: "Streaming and analysing video from every part of a city in a centralised datacenter makes compute load and energy use grow with the number of camera feeds, so the penalty is larger than either choice alone.",
+      src: [], grade: "C", assume: "Energy use grows roughly with the number of analysed video streams.", limit: "[Group to complete: source still needed] The -8 is a hypothetical weight. Real energy use depends on model efficiency and the electricity mix.", note: "Citywide video processed in one datacentre" }
   ];
-  const PENDING = ["I2", "I4", "I5 (row started but empty in the register)", "Register rows for Deployment Geography, Data Retention & Sharing and Compute & Power (covered by provisional rules until then)"];
+  const PENDING = ["Register rows for Deployment Geography, Data Retention & Sharing and Compute & Power (covered by provisional rules until then)"];
   const PRESETS = {
     "Balanced Rights-Respecting": [0, 2, 2, 0, 0, 2],
     "Maximum Dragnet Surveillance": [2, 0, 0, 2, 2, 0],
@@ -116,7 +125,8 @@
     const t = Array(5).fill(BASELINE), trace = [];
     RULES.forEach(r => { if (sel[r.v] === r.o) r.d.forEach((x, k) => (t[k] += x)); });
     INTERACTIONS.forEach(x => { if (x.test(sel)) { const d = x.vec(sel); d.forEach((y, k) => (t[k] += y));
-      trace.push(`${x.id} ${x.note}: Governance ${d[1] > 0 ? "+" : ""}${d[1]}`); } });
+      const parts = d.map((y, k) => y ? `${INDICATORS[k].short} ${y > 0 ? "+" : ""}${Math.round(y * 10) / 10}` : "").filter(Boolean).join(", ");
+      trace.push(`${x.id} ${x.note}: ${parts}`); } });
     return { scores: t.map(v => Math.round(clamp(v))), trace };
   }
   window.Engine = { INDICATORS, VARIABLES, RULES, INTERACTIONS, PENDING, PRESETS, DEFAULT: [0, 1, 1, 1, 1, 1], fired, compute };
