@@ -25,7 +25,7 @@ E.VARIABLES.forEach((v, i) => {
 });
 Object.keys(E.PRESETS).forEach(n => {
   const b = document.createElement("button"); b.textContent = n;
-  b.onclick = () => { sel.splice(0, 5, ...E.PRESETS[n]); render(); };
+  b.onclick = () => { sel.splice(0, sel.length, ...E.PRESETS[n]); render(); };
   $("presets").appendChild(b);
 });
 E.INDICATORS.forEach((d, k) => $("inds").insertAdjacentHTML("beforeend",
