@@ -12,7 +12,7 @@ University of the Philippines Open University · Master of Information Systems
 
 Cities increasingly propose AI-enabled cameras in public space as a tool for public safety. These systems are not a single choice but a bundle of linked design decisions: what the software may detect, where cameras are placed, how long data is kept and shared, who oversees the system, and what computing infrastructure runs it. Each decision redistributes benefits and burdens among different groups.
 
-This project is an interactive, browser-based ethics simulator that makes those trade-offs visible. Users set five deployment decisions and observe how five consequence indicators respond (equity, accountability, sustainability, privacy and public safety), together with a plain-language account of who gains, who loses and which values are traded off. The scoring model is deterministic, rule-based and fully disclosed. All weights are hypothetical and are presented as an aid to ethical reasoning, not as a prediction or a policy recommendation.
+This project is an interactive, browser-based ethics simulator that makes those trade-offs visible. Users set six deployment decisions and observe how five consequence indicators respond (equity, accountability, sustainability, privacy and public safety), together with a plain-language account of who gains, who loses and which values are traded off. The scoring model is deterministic, rule-based and fully disclosed. All weights are hypothetical and are presented as an aid to ethical reasoning, not as a prediction or a policy recommendation.
 
 ## 1. Research question and objectives
 
@@ -41,12 +41,12 @@ The model draws on four strands of ethical and governance thinking. Exact course
 
 | ID | Variable | Options | Register status |
 |---|---|---|---|
-| V1 | AI analytical capability | Basic CCTV · AI behavior analytics · Facial recognition | Registered (Privacy) |
-| V2 | Transparency | Secret · Published policy · Public dashboard + impact assessment | Registered (Privacy, Governance) |
-| V3 | Oversight | None · Internal review · Independent audit + warrant | Registered (Governance) |
-| V4 | Deployment geography | Targeted hotspots · Corridors · Citywide | Provisional |
-| V5 | Data retention and sharing | 24-hour edge purge · 30-day storage · Indefinite sharing | Provisional |
-| V6 | Compute and power infrastructure | Cloud GPU · Hybrid · Edge NPUs with solar | Provisional |
+| V1 | AI analytical capability | Basic CCTV · AI behavior analytics · Facial recognition | Registered (Privacy, Equity); Sustainability, Safety and part of Equity provisional |
+| V2 | Transparency | Secret · Published policy · Public dashboard + impact assessment | Registered (Privacy, Governance); Safety provisional |
+| V3 | Oversight | None · Internal review · Independent audit + warrant | Registered (Governance, Equity for no oversight); Safety and part of Equity provisional |
+| V4 | Deployment geography | Targeted hotspots · Corridors · Citywide | Registered (Privacy, Safety); Equity and Sustainability provisional |
+| V5 | Data retention and sharing | 24-hour edge purge · 30-day storage · Indefinite sharing | Registered (Privacy, Equity); Sustainability and Safety provisional |
+| V6 | Compute and power infrastructure | Cloud GPU · Hybrid · Edge NPUs with solar | Registered (Sustainability for cloud GPU only); the rest provisional |
 
 ### 3.2 Consequence indicators
 
@@ -62,11 +62,13 @@ and is rounded to the nearest integer for display. The baseline of 50 is neutral
 
 ### 3.4 Interaction rules
 
-Interactions in the Rule Register:
+Five interactions, each on a different pair of variables:
 
-- **I1:** Facial recognition AND no oversight → Governance −10 (grade A; Buolamwini & Gebru 2018; NIST IR 8280).
-- **I3:** Transparency AND oversight → Governance +10 × (t/2) × (o/2), with t and o each 0–2 (grade C).
-- **I2, I4, I5:** pending in the register.
+- **I1 (V1 × V3):** Facial recognition AND no oversight → Governance −10 (grade A; Buolamwini & Gebru 2018; NIST IR 8280).
+- **I2 (V1 × V5):** Facial recognition AND indefinite retention and sharing → Privacy −10 (grade B; RA 10173; NPC Circular 2024-02).
+- **I3 (V2 × V3):** Transparency AND oversight → Governance +10 × (t/2) × (o/2), with t and o each 0–2 (grade C).
+- **I4 (V3 × V5):** No oversight AND indefinite retention and sharing → Governance −10 (grade B; RA 10173; NPC Circular 2024-02).
+- **I5 (V4 × V6):** Citywide coverage AND centralized cloud GPU → Sustainability −8 (grade C; IEA 2025).
 
 ### 3.5 Ethical explanation layer
 
@@ -74,14 +76,14 @@ For every selected option the simulator reports who gains, who loses and the val
 
 ## 4. Methodology and evidence base
 
-The model is driven by a **Rule Register**: each rule has an ID, an IF condition, a THEN effect, a rationale (*Because*), sources, an evidence grade (A, B or C), an assumption, a limitation and an owner. Rules are tagged by layer and indicator (for example `L1-P-AN2` is a Layer 1 Privacy rule on Analytics, and `L1-G-OVR2` a Layer 1 Governance rule on Oversight). The full register is in [`docs/rule-register-sources.md`](docs/rule-register-sources.md), which is generated from the same data the simulator uses, so the documentation and the code cannot drift apart.
+The model is driven by a **Rule Register**: each rule has an ID, an IF condition, a THEN effect, a rationale (*Because*), sources, an evidence grade (A, B or C), an assumption, a limitation and an owner. Rules are tagged by layer and indicator (for example `L1-P-AN2` is a Layer 1 Privacy rule on Analytics, `L1-G-OVR2` a Layer 1 Governance rule on Oversight and `L1-E-AN2` a Layer 1 Equity rule on Analytics). The full register is in [`docs/rule-register-sources.md`](docs/rule-register-sources.md), which mirrors the data in `engine/scoring.js`. If a rule changes, update both. Every registered rule and interaction also records how its weight was set and which course concepts it applies.
 
-Point values are ordinal group judgements informed by the cited law, regulation, professional codes and empirical studies. Rules prefixed `PV-` are **provisional**: they cover variables and indicators the register does not address yet and must not be read as verified evidence.
+Point values are ordinal group judgements informed by the cited law, regulation, professional codes and empirical studies. Rules prefixed `PV-` are **provisional**: they cover indicator effects the register does not address yet and must not be read as verified evidence. Where a rule is only partly registered, the provisional row holds just the remaining indicators.
 
 ## 5. Limitations and threats to validity
 
-- **Construct simplification.** Five variables and five indicators cannot capture local law, budget, culture or technical quality. Effects are additive apart from the four interactions, so feedback loops are omitted.
-- **Evidence transfer.** Findings from other settings (for example, algorithmic accuracy studies or CCTV meta-analyses) may not hold in a given city. Safety effects in particular are contested.
+- **Construct simplification.** Five variables and five indicators cannot capture local law, budget, culture or technical quality. Effects are additive apart from the five interactions, so feedback loops are omitted.
+- **Evidence transfer.** Findings from other settings may not hold in a given city. The facial recognition studies did not use representative Philippine populations, and the CCTV reviews find only a modest crime effect that is strongest for vehicle and property crime, so the Safety gain from wide coverage may be overstated. Safety effects in particular are contested.
 - **Perspective gaps.** People with disabilities, children, migrants and communities with low trust in policing may experience surveillance differently from the stakeholders modelled.
 - **Value dependence.** Different value systems rank the trade-offs differently. A safety-first view would weight Public Safety Efficacy more heavily than this model does.
 - **Not a recommendation.** Scores are for discussion and learning. They are not a verdict on any real deployment.
@@ -128,7 +130,7 @@ A local server is recommended so that all pages load consistently.
 
 ## 9. Declaration of AI use
 
-Generative AI tools were used in this project. A first prototype was produced with AI assistance, and Claude (Anthropic) was used to draft the repository structure, page layouts, scoring-engine code and first-pass rule justifications. Group members reviewed, tested and edited the outputs. The full account, including how outputs were verified, is on the **References, AI Use and Contributions** page and in `docs/ai-usage-log.md`.
+Generative AI tools were used in this project. A first prototype was produced with AI assistance, and Claude (Anthropic) was used to draft the repository structure, page layouts, scoring-engine code and first-pass rule justifications. Claude was also used for model-design support (Dean Billedo): testing all 729 decision combinations, drafting interactions and rule wording, and searching for sources. Group members reviewed, tested and edited the outputs. The full account, including how outputs were verified, is on the **References, AI Use and Contributions** page and in `docs/ai-usage-log.md`.
 
 ## 10. Team
 
@@ -151,6 +153,11 @@ Verify each entry and section number against the original before submission. Lin
 - European Union. Artificial Intelligence Act, Regulation (EU) 2024/1689, Art. 5.
 - City and County of San Francisco (2019). Surveillance Ordinance, Administrative Code.
 - Association for Computing Machinery. ACM Code of Ethics and Professional Conduct.
+- Piza, E. L., Welsh, B. C., Farrington, D. P., & Thomas, A. L. (2019). CCTV surveillance for crime prevention: A 40-year systematic review with meta-analysis. *Criminology & Public Policy, 18*(1), 134–159.
+- Welsh, B. C., & Farrington, D. P. (2008). Effects of closed circuit television surveillance on crime. *Campbell Systematic Reviews, 4*(1), 1–73.
+- Ensign, D., Friedler, S. A., Neville, S., Scheidegger, C., & Venkatasubramanian, S. (2018). Runaway feedback loops in predictive policing. *Proceedings of Machine Learning Research, 81*.
+- Amnesty International. (2022). USA: Facial recognition technology reinforcing racist stop-and-frisk policing in New York.
+- International Energy Agency. (2025). *Energy and AI*.
 - Buolamwini, J., & Gebru, T. (2018). Gender Shades. *Proceedings of Machine Learning Research, 81*, 77–91.
 - Grother, P., Ngan, M., & Hanaoka, K. (2019). *Face Recognition Vendor Test Part 3: Demographic Effects* (NIST IR 8280).
 - Welsh, B. C., & Farrington, D. P. (2009). Public area CCTV and crime prevention. *Justice Quarterly, 26*(4), 716–745.
