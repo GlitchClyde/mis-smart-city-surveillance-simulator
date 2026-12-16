@@ -39,6 +39,8 @@ Placeholders used so the simulator is complete. Replace each with a registered r
 |---|---|---|---|
 | PV-AN1 | AI Analytical Capability = AI Behavior Analytics | -4, 0, -2, 0, +6 | Behavior detection can misread some groups, needs more compute, and gives real-time alerts. |
 | PV-AN2 | AI Analytical Capability = Facial Recognition | -18, 0, -6, 0, +12 | Higher error rates for some groups (Buolamwini & Gebru 2018; NIST IR 8280); heavy compute; strongest identification capability. |
+| PV-TRN0 | Transparency = Secret | 0, 0, 0, 0, +4 | Operating in secret preserves the element of surprise, so offenders cannot plan around camera locations or detection methods. |
+| PV-TRN2 | Transparency = Public Dashboard + Impact Assessment | 0, 0, 0, 0, -5 | Publishing coverage maps and detection methods lets offenders adapt and avoid monitored areas (displacement). |
 | PV-OVR0 | Oversight = None | -4, 0, 0, 0, +1 | Without outside review, unequal enforcement goes unchecked; operators act faster. |
 | PV-OVR2 | Oversight = Independent Audit + Warrant | +4, 0, 0, 0, -2 | Independent review reduces unequal enforcement; may delay urgent cases (limitation of L1-G-OVR2). |
 | PV-GEO0 | Deployment Geography = Targeted Hotspots Only (court-approved zones) | +4, 0, +4, +6, -4 | Court-approved hotspots limit monitoring of ordinary residents but leave other areas uncovered. |
