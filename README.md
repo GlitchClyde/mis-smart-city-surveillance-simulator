@@ -5,7 +5,7 @@
 **IS 201 Final Project · Technology and Society Ethics Simulator**
 University of the Philippines Open University · Master of Information Systems
 
-**Live site:** https://glitchclyde.github.io/smart-city-surveillance-simulator/
+**Live site:** https://glitchclyde.github.io/mis-smart-city-surveillance-simulator/
 
 **Presentation and demo video:** [YouTube link to be added]
 
@@ -44,12 +44,12 @@ The model draws on four strands of ethical and governance thinking. Exact course
 
 | ID | Variable | Options | Register status |
 |---|---|---|---|
-| V1 | AI analytical capability | Basic CCTV · AI behavior analytics · Facial recognition | Registered (Privacy) |
-| V2 | Transparency | Secret · Published policy · Public dashboard + impact assessment | Registered (Privacy, Governance) |
-| V3 | Oversight | None · Internal review · Independent audit + warrant | Registered (Governance) |
-| V4 | Deployment geography | Targeted hotspots · Corridors · Citywide | Provisional |
-| V5 | Data retention and sharing | 24-hour edge purge · 30-day storage · Indefinite sharing | Provisional |
-| V6 | Compute and power infrastructure | Cloud GPU · Hybrid · Edge NPUs with solar | Provisional |
+| V1 | AI analytical capability | Basic CCTV · AI behavior analytics · Facial recognition | Registered (Privacy, Equity); Sustainability and Safety provisional |
+| V2 | Transparency | Secret · Published policy · Public dashboard + impact assessment | Registered (Privacy, Governance); Safety provisional |
+| V3 | Oversight | None · Internal review · Independent audit + warrant | Registered (Governance, Equity for "None"); other effects provisional |
+| V4 | Deployment geography | Targeted hotspots · Corridors · Citywide | Registered (Privacy, Safety); Equity and Sustainability provisional |
+| V5 | Data retention and sharing | 24-hour edge purge · 30-day storage · Indefinite sharing | Registered (Privacy, Equity); Sustainability and Safety provisional |
+| V6 | Compute and power infrastructure | Cloud GPU · Hybrid · Edge NPUs with solar | Cloud GPU registered (Sustainability); other effects provisional |
 
 ### 3.2 Consequence indicators
 
@@ -65,11 +65,13 @@ and is rounded to the nearest integer for display. The baseline of 50 is neutral
 
 ### 3.4 Interaction rules
 
-Interactions in the Rule Register:
+Five interactions in the Rule Register capture combinations that are worse (or better) than the sum of their parts:
 
-- **I1:** Facial recognition AND no oversight → Governance −10 (grade A; Buolamwini & Gebru 2018; NIST IR 8280).
+- **I1:** Facial recognition AND no oversight → Governance −10 (grade A).
+- **I2:** Facial recognition AND indefinite retention and sharing → Privacy −10 (grade B).
 - **I3:** Transparency AND oversight → Governance +10 × (t/2) × (o/2), with t and o each 0–2 (grade C).
-- **I2, I4, I5:** pending in the register.
+- **I4:** No oversight AND indefinite retention and sharing → Governance −10 (grade B).
+- **I5:** Citywide coverage AND centralized cloud GPU → Sustainability −8 (grade C).
 
 ### 3.5 Ethical explanation layer
 
@@ -92,7 +94,7 @@ Point values are ordinal group judgements informed by the cited law, regulation,
 ## 6. Repository structure
 
 ```
-smart-city-surveillance-simulator/
+mis-smart-city-surveillance-simulator/
 ├── index.html                  Home: group, scenario overview, embedded video
 ├── pages/
 │   ├── simulator.html          Decision interface, indicators, ethical explanations
@@ -127,8 +129,8 @@ Typography is [Inter](https://fonts.google.com/specimen/Inter) (loaded from Goog
 
 **Locally**
 ```bash
-git clone https://github.com/GlitchClyde/smart-city-surveillance-simulator.git
-cd smart-city-surveillance-simulator
+git clone https://github.com/GlitchClyde/mis-smart-city-surveillance-simulator.git
+cd mis-smart-city-surveillance-simulator
 python -m http.server 8000      # then open http://localhost:8000
 ```
 A local server is recommended so that all pages load consistently.
@@ -145,15 +147,17 @@ A local server is recommended so that all pages load consistently.
 
 Generative AI tools were used in this project. A first prototype was produced with AI assistance, and Claude (Anthropic) was used to draft the repository structure, page layouts, scoring-engine code and first-pass rule justifications. Group members reviewed, tested and edited the outputs. The full account, including how outputs were verified, is on the **References, AI Use and Contributions** page and in `docs/ai-usage-log.md`.
 
-## 10. Team
+## 10. Team and contributions
 
-| Member | GitHub | Contribution |
+Group ETechs. The repository was created by **Clyde Justine C. Nate** (GlitchClyde), who also served as main developer. Each member's contribution is summarised below, and the full statement is in [`docs/contributions.md`](docs/contributions.md). GitHub's commit history and contributors graph (Insights → Contributors) record who committed what.
+
+| Member | GitHub | Role and contribution |
 |---|---|---|
-| Clyde Justine Nate | [GlitchClyde](https://github.com/GlitchClyde) | [Leader / QA / Video] |
-| Dean Reight Billedo | [deanbilledo](https://github.com/deanbilledo) | [Model Designer] |
-| Rizahtin Camama | [rzbngkr-hub](https://github.com/rzbngkr-hub) | [Evidence and Ethics Researcher] |
-| Jeezrel Sumulat | [x0Jezreel0X](https://github.com/x0Jezreel0X) | [Developer] |
-| Francis Gamo | [francisgamo](https://github.com/francisgamo)| [Content, UX] |
+| Clyde Justine C. Nate | [GlitchClyde](https://github.com/GlitchClyde) | **Main developer; created and owns the repository.** Set up the repository and GitHub Pages site, built and maintained the website and simulator, and made the modifications to the model together with Dean. Group leader, QA and video. |
+| Dean Reight F. Billedo | [deanbilledo](https://github.com/deanbilledo) | **Co-developer and model designer.** Worked with Clyde on the modifications to the model and site: reviewed and tested the scoring engine, and drafted interactions I2, I4 and I5, the rule wording, weight rationales and model limitations. |
+| Rizahtin Canama | [rzbngkr-hub](https://github.com/rzbngkr-hub) | **Content and research lead.** Evidence and ethics research behind the rules and the written content of the site. |
+| Jeezrel Sumulat | [x0Jezreel0X](https://github.com/x0Jezreel0X) | **Minimal development contribution.** |
+| Francis Gamo | [francisgamo](https://github.com/francisgamo) | **Minimal contribution.** |
 
 ## 11. References
 
