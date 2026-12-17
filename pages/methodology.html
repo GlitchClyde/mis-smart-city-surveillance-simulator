@@ -34,21 +34,24 @@
 <li><strong>Not a recommendation.</strong> Scores support discussion and are not a policy verdict.</li></ul>
 </main>
 <script src="../engine/scoring.js"></script>
+
 <script>
 const E = Engine, sg = n => (n > 0 ? "+" : "") + n;
 const link = s => `<a href="${s[1]}">${s[0]}</a>`, srcs = a => a.map(link).join("<br>");
 const ifs = r => E.VARIABLES[r.v].name + ": " + E.VARIABLES[r.v].options[r.o][0];
 const th = h => `<tr>${h.map(x => `<th>${x}</th>`).join("")}</tr>`;
 const reg = E.RULES.filter(r => r.st === "register");
-document.getElementById("reg").innerHTML = th(["Rule ID", "IF", "THEN", "Because", "Source", "Grade", "Assumption", "Limitation", "How the weight was set", "Course concepts", "Owner"]) +
-  reg.map(r => `<tr><td>${r.id}</td><td>${r.ifT}</td><td>${E.INDICATORS[r.ind].short} ${r.pts === 0 ? "0 (baseline)" : sg(r.pts)}</td><td>${r.because}</td><td>${srcs(r.src)}</td><td class="n">${r.grade}</td><td>${r.assume}</td><td>${r.limit}</td><td>${r.wt || ""}</td><td>${r.concepts || ""}</td><td class="todo">${r.owner || "[assign]"}</td></tr>`).join("");
-document.getElementById("inter").innerHTML = th(["Rule ID", "IF", "THEN", "Because", "Source", "Grade", "Assumption", "Limitation", "How the weight was set", "Course concepts", "Owner"]) +
-  E.INTERACTIONS.map(x => `<tr><td>${x.id}</td><td>${x.ifT}</td><td>${x.then}</td><td>${x.because}</td><td>${srcs(x.src)}</td><td class="n">${x.grade}</td><td>${x.assume}</td><td>${x.limit}</td><td>${x.wt || ""}</td><td>${x.concepts || ""}</td><td class="todo">[assign]</td></tr>`).join("");
+document.getElementById("reg").innerHTML = th(["Rule ID", "IF", "THEN", "Because", "Source", "Grade", "Assumption", "Limitation", "Owner"]) +
+  reg.map(r => `<tr><td>${r.id}</td><td>${r.ifT}</td><td>${E.INDICATORS[r.ind].short} ${r.pts === 0 ? "0 (baseline)" : sg(r.pts)}</td><td>${r.because}</td><td>${srcs(r.src)}</td><td class="n"><span class="grade ${r.grade}">${r.grade}</span></td><td>${r.assume}</td><td>${r.limit}</td><td class="todo">${r.owner || "[assign]"}</td></tr>`).join("");
+document.getElementById("inter").innerHTML = th(["Rule ID", "IF", "THEN", "Because", "Source", "Grade", "Assumption", "Limitation", "Owner"]) +
+  E.INTERACTIONS.map(x => `<tr><td>${x.id}</td><td>${x.ifT}</td><td>${x.then}</td><td>${x.because}</td><td>${srcs(x.src)}</td><td class="n"><span class="grade ${x.grade}">${x.grade}</span></td><td>${x.assume}</td><td>${x.limit}</td><td class="todo">[assign]</td></tr>`).join("");
 document.getElementById("pending").textContent = "Not yet in the Register: " + E.PENDING.join("; ") + ".";
-document.getElementById("provCount").textContent = E.RULES.filter(r => r.st === "provisional").length;
-(function () { let n = 0, floor = 0, a = [0, 1, 2];
-  a.forEach(v1 => a.forEach(v2 => a.forEach(v3 => a.forEach(v4 => a.forEach(v5 => a.forEach(v6 => { n++; if (E.compute([v1, v2, v3, v4, v5, v6]).scores[3] === 0) floor++; }))))));
-  document.getElementById("floorCount").textContent = floor + " of " + n + " (" + (100 * floor / n).toFixed(0) + "%)"; })();
 document.getElementById("prov").innerHTML = th(["Rule ID", "IF", "THEN (Equity, Gov., Sustain., Privacy, Safety)", "Reason"]) +
   E.RULES.filter(r => r.st === "provisional").map(r => `<tr><td>${r.id}</td><td>${ifs(r)}</td><td>${r.d.map(sg).join(", ")}</td><td>${r.because}</td></tr>`).join("");
-</script></body></html>
+</script>
+  
+<footer>
+  <img src="../assets/media/logo.png" alt="Smart City"><span>IS 201 · Smart City Surveillance Ethics Simulator · All weights are hypothetical placeholders for classroom discussion.</span>
+</footer>
+  <script src="../assets/js/main.js">
+    </script></body></html>
