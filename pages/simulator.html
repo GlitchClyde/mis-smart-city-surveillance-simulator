@@ -18,7 +18,7 @@
 <nav aria-label="Main"><a href="../index.html">1. Home</a><a href="../pages/simulator.html" class="on" aria-current="page">2. Simulator</a><a href="../pages/methodology.html">3. How the Model Works</a><a href="../pages/ai-attribution.html">4. References &amp; AI Use</a></nav></header>
 <main id="main">
 <h1>Policy &amp; System <span class="grad">Architecture Simulator</span></h1>
-<p class="lead">Adjust the six deployment decisions. Scores start at a neutral baseline of <strong>50</strong> (clamped 0–100) and update automatically from individual rules and cross-variable interactions.</p>
+<p class="lead">Change the six decisions. Scores start at 50 and update from the rules and their interactions.</p>
 <div class="card presets" id="presets"><strong>Load a preset scenario:</strong><span class="actions"><button id="reset" type="button">Reset</button><button id="copy" type="button">Copy link to this scenario</button></span></div>
 <p class="note" id="status" role="status" aria-live="polite" style="margin:-10px 0 14px;min-height:1.4em"></p>
 <div class="sim">
@@ -26,10 +26,10 @@
 <aside class="card dash"><h2 class="sec">2. Consequence Indicators (0–100)</h2><div id="inds"></div>
 <svg id="radar" viewBox="0 0 420 300" role="img" aria-label="Radar chart of the five indicators" width="100%"></svg></aside></div>
 <section class="card" style="margin-top:22px"><h2 class="sec">3. Ethical Explanation: Who Gains, Who Loses</h2>
-<p class="note">Updates with your choices. Each card names the value being traded off and the rules that fired.</p>
+<p class="note">Updates with your choices.</p>
 <div class="explain" id="explain" aria-live="polite"></div>
 <h3>Interaction effects</h3><ul id="trace"></ul></section>
-<p class="note">Rule IDs starting with L1- or I come from the group's Rule Register; PV- rules are provisional. All weights remain hypothetical.</p></main>
+<p class="note">L1- and I rules come from the Rule Register; PV- rules are provisional. All weights are hypothetical.</p></main>
 <script src="../engine/scoring.js"></script>
 <script>
 const E = Engine, $ = id => document.getElementById(id);
