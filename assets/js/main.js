@@ -1,4 +1,3 @@
-
 (function () {
   const top = document.querySelector(".top");
   const onScroll = () => top && top.classList.toggle("scrolled", window.scrollY > 6);
