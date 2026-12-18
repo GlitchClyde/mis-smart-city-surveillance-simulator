@@ -105,7 +105,7 @@ mis-smart-city-surveillance-simulator/
 ├── assets/
 │   ├── css/style.css           Shared styles (palette, Inter typography, animations)
 │   ├── js/main.js              Scroll-reveal animation and header behavior
-│   └── media/                  Logo, logo mark and favicon
+│   └── media/                  Logo, logo mark, favicon and team photos (team/)
 └── docs/
     ├── rule-register-sources.md  Rule Register: IF/THEN, sources, grade, assumptions
     ├── ai-usage-log.md           Running log of AI use
@@ -151,13 +151,13 @@ Generative AI tools were used in this project. A first prototype was produced wi
 
 Group ETechs. The repository was created by **Clyde Justine C. Nate** (GlitchClyde), who also served as main developer. Each member's contribution is summarised below, and the full statement is in [`docs/contributions.md`](docs/contributions.md). GitHub's commit history and contributors graph (Insights → Contributors) record who committed what.
 
-| Member | GitHub | Role and contribution |
-|---|---|---|
-| Clyde Justine C. Nate | [GlitchClyde](https://github.com/GlitchClyde) | **Main developer; created and owns the repository.** Set up the repository and GitHub Pages site, built and maintained the website and simulator, and made the modifications to the model together with Dean. Group leader, QA and video. |
-| Dean Reight F. Billedo | [deanbilledo](https://github.com/deanbilledo) | **Co-developer and model designer.** Worked with Clyde on the modifications to the model and site: reviewed and tested the scoring engine, and drafted interactions I2, I4 and I5, the rule wording, weight rationales and model limitations. |
-| Rizahtin Canama | [rzbngkr-hub](https://github.com/rzbngkr-hub) | **Content and research lead.** Evidence and ethics research behind the rules and the written content of the site. |
-| Jeezrel Sumulat | [x0Jezreel0X](https://github.com/x0Jezreel0X) | **Minimal development contribution.** |
-| Francis Gamo | [francisgamo](https://github.com/francisgamo) | **Minimal contribution.** |
+| Member | Email | GitHub | Role and contribution |
+|---|---|---|---|
+| Clyde Justine C. Nate | ccnate@up.edu.ph | [GlitchClyde](https://github.com/GlitchClyde) | **Main developer; created and owns the repository.** Built the site and simulator and modified the model with Dean. Group leader, QA and video. |
+| Dean Reight F. Billedo | drbilledo@up.edu.ph | [deanbilledo](https://github.com/deanbilledo) | **Co-developer and model designer.** Modified the model and site with Clyde, reviewed and tested the engine, and drafted I2, I4, I5, rule wording and limitations. |
+| Rizahtin Camama | rbcamama@up.edu.ph | [rzbngkr-hub](https://github.com/rzbngkr-hub) | **Content and research lead.** Evidence and ethics research and the written content. |
+| Jezreel Sumulat | jmsumulat@up.edu.ph | [x0Jezreel0X](https://github.com/x0Jezreel0X) | **Minimal development contribution.** |
+| Francis Gamo | fdgamo@up.edu.ph | [francisgamo](https://github.com/francisgamo) | **Minimal contribution.** |
 
 ## 11. References
 
