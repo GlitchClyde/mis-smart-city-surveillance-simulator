@@ -1,9 +1,26 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulator</title><link rel="icon" type="image/png" href="../assets/media/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/style.css"></head><body>
-<header class="top"><a class="brand" href="../index.html"><img src="../assets/media/logo-mark.png" alt="Smart City logo"><span>Smart City <b>Ethics Simulator</b></span></a><nav aria-label="Main"><a href="../index.html">1. Home</a><a href="../pages/simulator.html" class="on">2. Simulator</a><a href="../pages/methodology.html">3. How the Model Works</a><a href="../pages/ai-attribution.html">4. References &amp; AI Use</a></nav></header>
-<main>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000068">
+<title>Simulator</title>
+<link rel="icon" type="image/png" href="../assets/media/favicon.png">
+<link rel="apple-touch-icon" href="../assets/media/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="../index.html"><img src="../assets/media/logo-mark.png" alt="Smart City logo" width="22" height="40"><span>Smart City <b>Ethics Simulator</b></span></a>
+<nav aria-label="Main"><a href="../index.html">1. Home</a><a href="../pages/simulator.html" class="on" aria-current="page">2. Simulator</a><a href="../pages/methodology.html">3. How the Model Works</a><a href="../pages/ai-attribution.html">4. References &amp; AI Use</a></nav></header>
+<main id="main">
 <h1>Policy &amp; System <span class="grad">Architecture Simulator</span></h1>
 <p class="lead">Adjust the six deployment decisions. Scores start at a neutral baseline of <strong>50</strong> (clamped 0–100) and update automatically from individual rules and cross-variable interactions.</p>
-<div class="card presets" id="presets"><strong>Load a preset scenario:</strong></div>
+<div class="card presets" id="presets"><strong>Load a preset scenario:</strong><span class="actions"><button id="reset" type="button">Reset</button><button id="copy" type="button">Copy link to this scenario</button></span></div>
+<p class="note" id="status" role="status" aria-live="polite" style="margin:-10px 0 14px;min-height:1.4em"></p>
 <div class="sim">
 <section class="card"><h2 class="sec">1. System &amp; Policy Decisions</h2><div id="controls"></div></section>
 <aside class="card dash"><h2 class="sec">2. Consequence Indicators (0–100)</h2><div id="inds"></div>
@@ -12,24 +29,38 @@
 <p class="note">Updates with your choices. Each card names the value being traded off and the rules that fired.</p>
 <div class="explain" id="explain" aria-live="polite"></div>
 <h3>Interaction effects</h3><ul id="trace"></ul></section>
-<p class="note">Rules with IDs starting L1- or I come from the group's Rule Register; PV- rules are provisional. All weights remain hypothetical.</p></main>
+<p class="note">Rule IDs starting with L1- or I come from the group's Rule Register; PV- rules are provisional. All weights remain hypothetical.</p></main>
 <script src="../engine/scoring.js"></script>
 <script>
-const E = Engine, sel = [...E.DEFAULT], $ = id => document.getElementById(id);
+const E = Engine, $ = id => document.getElementById(id);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const lvl = v => v >= 60 ? ["var(--ok)", "var(--okt)"] : v >= 40 ? ["var(--warn)", "var(--warnt)"] : ["var(--bad)", "var(--badt)"];
+// Scenario can be shared as a link: simulator.html#s=0,1,1,1,1,1
+function fromHash() {
+  const m = /s=([0-9,]+)/.exec(location.hash || ""); if (!m) return null;
+  const a = m[1].split(",").map(Number);
+  return a.length === E.VARIABLES.length && a.every((o, i) => Number.isInteger(o) && o >= 0 && o < E.VARIABLES[i].options.length) ? a : null;
+}
+const sel = fromHash() || [...E.DEFAULT];
 E.VARIABLES.forEach((v, i) => {
   $("controls").insertAdjacentHTML("beforeend",
     `<label for="s${i}">${v.id} · ${v.name}</label><select id="s${i}">${v.options.map((o, j) => `<option value="${j}">${o[0]}</option>`).join("")}</select>`);
   $("s" + i).onchange = e => { sel[i] = +e.target.value; update(); };
 });
+const presets = $("presets"), actions = presets.querySelector(".actions");
 Object.keys(E.PRESETS).forEach(n => {
-  const b = document.createElement("button"); b.textContent = n;
-  b.onclick = () => { sel.splice(0, 6, ...E.PRESETS[n]); update(); };
-  $("presets").appendChild(b);
+  const b = document.createElement("button"); b.type = "button"; b.textContent = n;
+  b.onclick = () => { sel.splice(0, sel.length, ...E.PRESETS[n]); update(); };
+  presets.insertBefore(b, actions);
 });
+$("reset").onclick = () => { sel.splice(0, sel.length, ...E.DEFAULT); update(); };
+$("copy").onclick = async () => {
+  const url = location.href.split("#")[0] + "#s=" + sel.join(",");
+  try { await navigator.clipboard.writeText(url); $("status").textContent = "Link copied. Anyone who opens it sees this scenario."; }
+  catch (e) { $("status").textContent = "Copy this link: " + url; }
+};
 E.INDICATORS.forEach((d, k) => $("inds").insertAdjacentHTML("beforeend",
-  `<div class="ind"><div class="row"><span>${d.name} <small>(${d.tag})</small></span><span id="n${k}"></span></div><div class="bar"><i id="b${k}"></i></div></div>`));
+  `<div class="ind"><div class="row"><span>${d.name} <small>(${d.tag})</small></span><span><span id="n${k}"></span><span id="d${k}" class="delta"></span></span></div><div class="bar"><i id="b${k}"></i></div></div>`));
 function radar(sc) {
   const cx = 210, cy = 158, R = 98, pt = (k, r) => { const a = -Math.PI / 2 + k * 2 * Math.PI / 5; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
   let s = "";
@@ -44,7 +75,7 @@ function paint(vals) {
     $("b" + k).style.width = v + "%"; $("b" + k).style.background = bar; });
   radar(vals);
 }
-let cur = Array(5).fill(50), raf;
+let cur = Array(5).fill(50), raf, last = null;
 function tween(target) {
   cancelAnimationFrame(raf);
   const from = [...cur], t0 = performance.now(), dur = reduce ? 0 : 500;
@@ -56,10 +87,18 @@ function update() {
   sel.forEach((o, i) => $("s" + i).value = o);
   const { scores, trace } = E.compute(sel), f = E.fired(sel);
   tween(scores);
+  scores.forEach((v, k) => { const d = last ? v - last[k] : 0, el = $("d" + k);
+    el.textContent = d ? (d > 0 ? "▲ +" : "▼ ") + d : ""; el.className = "delta " + (d > 0 ? "up" : d < 0 ? "dn" : ""); });
+  last = scores;
+  history.replaceState(null, "", "#s=" + sel.join(","));
+  $("status").textContent = "";
   $("explain").innerHTML = E.VARIABLES.map((v, i) => { const o = v.options[sel[i]], ids = f[i].map(r => r.id).join(", ") || "none";
     return `<div class="xp"><b>${v.id} · ${o[0]}</b><div class="v">Trade-off: ${v.value}</div><div><span class="g">Gains:</span> ${o[1]}</div><div><span class="l">Loses:</span> ${o[2]}</div><div class="note">Rules applied: ${ids}</div></div>`; }).join("");
   $("trace").innerHTML = trace.length ? trace.map(t => `<li>${t}</li>`).join("") : "<li>No interaction effects are active for this combination.</li>";
 }
 update();
 </script>
-<footer><img src="../assets/media/logo.png" alt="Smart City"><span>IS 201 · Smart City Surveillance Ethics Simulator · All weights are hypothetical placeholders for classroom discussion.</span></footer><script src="../assets/js/main.js"></script></body></html>
+<footer><img src="../assets/media/logo-mark.png" alt="Smart City logo" width="16" height="30"><span>IS 201 · Smart City Surveillance Ethics Simulator · All weights are hypothetical placeholders for classroom discussion.</span></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
