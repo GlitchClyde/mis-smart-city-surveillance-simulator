@@ -16,67 +16,74 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="../index.html"><img src="../assets/media/logo-mark.png" alt="Smart City logo" width="22" height="40"><span>Smart City <b>Ethics Simulator</b></span></a>
 <nav aria-label="Main"><a href="../index.html">1. Home</a><a href="../pages/simulator.html">2. Simulator</a><a href="../pages/methodology.html" class="on" aria-current="page">3. How the Model Works</a><a href="../pages/ai-attribution.html">4. References &amp; AI Use</a></nav></header>
-<main id="main"><h1>How the Model Works</h1>
-<p class="lead">Every indicator starts at 50. Each selected option fires rules that add or subtract points, interaction rules add adjustments for certain combinations, and scores are clamped to 0–100 and rounded. The engine is deterministic: the same choices always give the same scores. The rules below are the group's <strong>Rule Register</strong>; the same table is in <code>docs/rule-register-sources.md</code>.</p>
-<h2>Grade key</h2>
-<p class="note todo">Our reading of the grades; the group should confirm. A = empirical study evidence. B = law, regulation or professional code. C = guidance or reasoned inference with weaker direct support.</p>
-<h2>Rule Register</h2>
-<input class="search" id="q" type="search" placeholder="Filter rules (try: privacy, facial, I3, B)" aria-label="Filter rules">
-<div class="tablewrap"><table id="reg" class="regw"></table></div>
-<h2>Interactions</h2>
-<div class="tablewrap"><table id="inter" class="regw"></table></div>
+<main id="main">
+<span class="kicker">Method</span>
+<h1>How the model works</h1>
+<p class="lead">Each choice fires rules that add or subtract points from a neutral 50. The same choices always give the same scores.</p>
+<div class="legend"><b>Evidence grade</b><span><i class="grade A">A</i> Empirical study</span><span><i class="grade B">B</i> Law or professional code</span><span><i class="grade C">C</i> Guidance or inference</span><span class="todo">(grade key: group to confirm)</span></div>
+
+<div class="sec-head"><h2>Rule Register</h2><p>Open a rule for its reasoning, sources and limits. Also in <code>docs/rule-register-sources.md</code>.</p></div>
+<div class="tools"><input class="search" id="q" type="search" placeholder="Filter rules (try: privacy, facial, I3, B)" aria-label="Filter rules"><button type="button" id="openAll">Expand all</button><button type="button" id="closeAll">Collapse all</button></div>
+<div id="rules"></div>
 <p class="note" id="pending"></p>
-<h2>How weights were set</h2>
-<p>All point values are the group's <strong>hypothetical, ordinal judgements</strong>. They are not fitted to data. The <em>direction</em> of each rule comes from the cited evidence, while the <em>size</em> is a judgement. Sizes use four tiers so that rules can be compared:</p>
-<ul>
-<li><strong>Minor (2 to 5 points).</strong> Real but small or indirectly supported effects.</li>
-<li><strong>Moderate (6 to 10 points).</strong> Clear effects with direct support or a clear mechanism.</li>
-<li><strong>Strong (12 to 18 points).</strong> Large effects, or effects that fall on people who are already disadvantaged.</li>
-<li><strong>Severe (20 to 25 points).</strong> The largest single effect on an indicator, reserved for the most intrusive option or the strongest safeguard.</li></ul>
-<p>Within a variable, options are ordered by how much they affect the indicator, and the least intrusive option is the reference point. For example, facial recognition (-25 Privacy) is about twice behavior analytics (-12) because it identifies a person directly instead of inferring behavior, and independent audit plus warrant (+20 Governance) is the strongest governance rule because it adds an outside check. Rules with only indirect evidence (grade C) are kept smaller. The <em>Weight reasoning</em> and <em>Course concepts</em> columns of each table give the reasoning for each rule and the course concepts it applies.</p>
-<p class="note">Provisional rules use the same tiers but have no sourced rationale yet, so they are listed separately below.</p>
-<h2>Provisional rules</h2>
-<p class="note">These cover indicator effects the Register does not address yet. They are placeholders, not verified evidence. Where only part of a rule is registered, the provisional row shows just the remaining indicators.</p>
+
+<div class="sec-head"><h2>How weights were set</h2></div>
+<details class="acc"><summary>Point sizes and reasoning</summary><p>All point values are the group's <strong>hypothetical, ordinal judgements</strong>. They are not fitted to data. The <em>direction</em> of each rule comes from the cited evidence, while the <em>size</em> is a judgement. Sizes use four tiers so that rules can be compared:</p><p>Within a variable, options are ordered by how much they affect the indicator, and the least intrusive option is the reference point. For example, facial recognition (-25 Privacy) is about twice behavior analytics (-12) because it identifies a person directly instead of inferring behavior, and independent audit plus warrant (+20 Governance) is the strongest governance rule because it adds an outside check. Rules with only indirect evidence (grade C) are kept smaller. The <em>Weight reasoning</em> and <em>Course concepts</em> columns of each table give the reasoning for each rule and the course concepts it applies.</p><p>Provisional rules use the same tiers but have no sourced rationale yet, so they are listed separately below.</p></details>
+
+<div class="sec-head"><h2>Provisional rules</h2><p>These cover indicator effects the Register does not address yet. They are placeholders, not verified evidence. Where only part of a rule is registered, the provisional row shows just the remaining indicators.</p></div>
 <div class="tablewrap"><table id="prov"></table></div>
-<h2>Model-wide assumptions and limitations</h2>
-<ul>
-<li><strong>Simplifications.</strong> Six decisions and five indicators cannot capture local law, budgets, culture, technical quality or how a system is actually run. Effects are added together apart from five interactions. Feedback loops and long-term effects, such as a chilling effect that grows over time or models that improve, are left out.</li>
-<li><strong>Hypothetical values.</strong> Every weight is a group judgement and not fitted to data, and the starting score of 50 is a convention, not a measurement. Scores are clamped to 0 to 100. Privacy reaches 0 in <span id="floorCount">a small share of</span> combinations, mostly dragnet-style setups, so differences between very bad setups are hidden.</li>
-<li><strong>No overall score.</strong> The simulator shows five separate scores and no total, because adding them would hide the trade-offs. A high score means the model gives that indicator a favorable value, not that the system is good overall. A safety-first view would weight Public Safety Efficacy higher.</li>
-<li><strong>Evidence limits.</strong> The facial recognition studies (Gender Shades tested gender classification, NIST tested face matching) did not use representative Philippine populations, and some algorithms show much smaller differences than the average. The CCTV crime studies find only a modest effect, strongest for vehicle and property crime in car parks and not found for violent crime. They also leave open whether crime moves elsewhere, so the Safety gain from wide coverage may be overstated.</li>
-<li><strong>Contested assumption: transparency and safety.</strong> The Safety penalty for a public dashboard assumes offenders adapt to published information. Visible surveillance may also deter crime, so the net effect is uncertain. This rule is provisional and its size is hypothetical.</li>
-<li><strong>Legal sources are benchmarks.</strong> The Philippine rules (RA 10173 and NPC issuances) are the main reference. NPC Circular 2024-02 says in Sec. 1(B) that it does not apply to law enforcement, intelligence and other government agencies conducting lawful surveillance under their mandates, so a police-run system may fall outside it. The model uses the circular as a standard of good practice and does not claim the simulated city is bound by it. The EU AI Act and the San Francisco ordinance are used as examples of how others set limits and do not bind this hypothetical city.</li>
-<li><strong>Whose perspectives may be missed.</strong> The model was built from documents and not from consultation with residents, police, investigators or affected groups. People with disabilities, children, migrants and communities that distrust police may experience surveillance differently.</li>
-<li><strong>Register coverage.</strong> <span id="provCount">Some</span> rules are still provisional (see the table above). They are mostly Equity effects of behavior analytics, oversight and geography, and some Sustainability and Safety effects.</li>
-<li><strong>Not a recommendation.</strong> Scores support discussion and are not a policy verdict.</li></ul>
+
+<div class="sec-head"><h2>Assumptions and limitations</h2><p>Tap a topic to read more.</p></div>
+<details class="acc"><summary>Simplifications</summary><p>Six decisions and five indicators cannot capture local law, budgets, culture, technical quality or how a system is actually run. Effects are added together apart from five interactions. Feedback loops and long-term effects, such as a chilling effect that grows over time or models that improve, are left out.</p></details>
+<details class="acc"><summary>Hypothetical values</summary><p>Every weight is a group judgement and not fitted to data, and the starting score of 50 is a convention, not a measurement. Scores are clamped to 0 to 100. Privacy reaches 0 in <span id="floorCount">a small share of</span> combinations, mostly dragnet-style setups, so differences between very bad setups are hidden.</p></details>
+<details class="acc"><summary>No overall score</summary><p>The simulator shows five separate scores and no total, because adding them would hide the trade-offs. A high score means the model gives that indicator a favorable value, not that the system is good overall. A safety-first view would weight Public Safety Efficacy higher.</p></details>
+<details class="acc"><summary>Evidence limits</summary><p>The facial recognition studies (Gender Shades tested gender classification, NIST tested face matching) did not use representative Philippine populations, and some algorithms show much smaller differences than the average. The CCTV crime studies find only a modest effect, strongest for vehicle and property crime in car parks and not found for violent crime. They also leave open whether crime moves elsewhere, so the Safety gain from wide coverage may be overstated.</p></details>
+<details class="acc"><summary>Contested assumption: transparency and safety</summary><p>The Safety penalty for a public dashboard assumes offenders adapt to published information. Visible surveillance may also deter crime, so the net effect is uncertain. This rule is provisional and its size is hypothetical.</p></details>
+<details class="acc"><summary>Legal sources are benchmarks</summary><p>The Philippine rules (RA 10173 and NPC issuances) are the main reference. NPC Circular 2024-02 says in Sec. 1(B) that it does not apply to law enforcement, intelligence and other government agencies conducting lawful surveillance under their mandates, so a police-run system may fall outside it. The model uses the circular as a standard of good practice and does not claim the simulated city is bound by it. The EU AI Act and the San Francisco ordinance are used as examples of how others set limits and do not bind this hypothetical city.</p></details>
+<details class="acc"><summary>Whose perspectives may be missed</summary><p>The model was built from documents and not from consultation with residents, police, investigators or affected groups. People with disabilities, children, migrants and communities that distrust police may experience surveillance differently.</p></details>
+<details class="acc"><summary>Register coverage</summary><p><span id="provCount">Some</span> rules are still provisional (see the table above). They are mostly Equity effects of behavior analytics, oversight and geography, and some Sustainability and Safety effects.</p></details>
+<details class="acc"><summary>Not a recommendation</summary><p>Scores support discussion and are not a policy verdict.</p></details>
 </main>
 <script src="../engine/scoring.js"></script>
 <script>
 const E = Engine, sg = n => (n > 0 ? "+" : "") + n;
 const link = s => `<a href="${s[1]}">${s[0]}</a>`, srcs = a => a.map(link).join("<br>");
 const ifs = r => E.VARIABLES[r.v].name + ": " + E.VARIABLES[r.v].options[r.o][0];
-const th = h => `<tr>${h.map(x => `<th>${x}</th>`).join("")}</tr>`;
-const HEAD = ["Rule ID", "IF", "THEN", "Because", "Source", "Grade", "Assumption", "Limitation", "Weight reasoning", "Course concepts", "Owner"];
-const grade = g => `<td class="n"><span class="grade ${g}">${g}</span></td>`;
-const reg = E.RULES.filter(r => r.st === "register");
-document.getElementById("reg").innerHTML = th(HEAD) +
-  reg.map(r => `<tr><td>${r.id}</td><td>${r.ifT}</td><td>${E.INDICATORS[r.ind].short} ${r.pts === 0 ? "0 (baseline)" : sg(r.pts)}</td><td>${r.because}</td><td>${srcs(r.src)}</td>${grade(r.grade)}<td>${r.assume}</td><td>${r.limit}</td><td>${r.wt || ""}</td><td>${r.concepts || ""}</td><td class="todo">${r.owner || "[assign]"}</td></tr>`).join("");
-document.getElementById("inter").innerHTML = th(HEAD) +
-  E.INTERACTIONS.map(x => `<tr><td>${x.id}</td><td>${x.ifT}</td><td>${x.then}</td><td>${x.because}</td><td>${srcs(x.src)}</td>${grade(x.grade)}<td>${x.assume}</td><td>${x.limit}</td><td>${x.wt || ""}</td><td>${x.concepts || ""}</td><td class="todo">[assign]</td></tr>`).join("");
+const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
+const tone = n => n > 0 ? "pos" : n < 0 ? "neg" : "zero";
+function rule(id, ifT, thenT, tn, g, x, owner) {
+  return `<details class="rule"><summary><span class="rid">${id}</span><span>${ifT}</span><span class="then ${tn}">${thenT}</span><span class="grade ${g}">${g}</span></summary><div class="rbody"><dl>` +
+    row("Because", x.because) + row("Source", srcs(x.src)) + row("Assumption", x.assume) + row("Limitation", x.limit) +
+    row("Weight reasoning", x.wt) + row("Course concepts", x.concepts) + row("Owner", owner || "[assign]") + `</dl></div></details>`;
+}
+let html = "";
+E.VARIABLES.forEach((v, i) => {
+  const rs = E.RULES.filter(r => r.st === "register" && r.v === i);
+  if (rs.length) html += `<div class="group"><h3 class="group-t">${v.id} · ${v.name}</h3>` + rs.map(r =>
+    rule(r.id, r.ifT, `${E.INDICATORS[r.ind].short} ${r.pts === 0 ? "0" : sg(r.pts)}`, tone(r.pts), r.grade, r, r.owner)).join("") + `</div>`;
+});
+html += `<div class="group"><h3 class="group-t">Interactions</h3>` + E.INTERACTIONS.map(x =>
+  rule(x.id, x.ifT, x.then.replace(/ x .*/, " (see rule)"), x.then.includes("-") && !x.then.includes("+") ? "neg" : "pos", x.grade, x, "")).join("") + `</div>`;
+document.getElementById("rules").innerHTML = html;
 document.getElementById("pending").textContent = "Not yet in the Register: " + E.PENDING.join("; ") + ".";
 const prov = E.RULES.filter(r => r.st === "provisional");
-document.getElementById("prov").innerHTML = th(["Rule ID", "IF", "THEN (Equity, Gov., Sustain., Privacy, Safety)", "Reason"]) +
+document.getElementById("prov").innerHTML = `<tr><th>Rule ID</th><th>IF</th><th>THEN (Equity, Gov., Sustain., Privacy, Safety)</th><th>Reason</th></tr>` +
   prov.map(r => `<tr><td>${r.id}</td><td>${ifs(r)}</td><td>${r.d.map(sg).join(", ")}</td><td>${r.because}</td></tr>`).join("");
-// Numbers quoted in the limitations list are computed from the engine, so they never go stale.
+// Numbers quoted in the limitations are computed from the engine, so they never go stale.
 let floor = 0, total = 0; const sizes = E.VARIABLES.map(v => v.options.length);
 (function walk(i, s) { if (i === sizes.length) { total++; if (E.compute(s).scores[3] === 0) floor++; return; }
   for (let o = 0; o < sizes[i]; o++) walk(i + 1, s.concat(o)); })(0, []);
 document.getElementById("floorCount").textContent = floor + " of the " + total;
 document.getElementById("provCount").textContent = prov.length;
+const all = () => document.querySelectorAll("details.rule");
+document.getElementById("openAll").onclick = () => all().forEach(d => d.open = true);
+document.getElementById("closeAll").onclick = () => all().forEach(d => d.open = false);
 document.getElementById("q").oninput = e => { const v = e.target.value.toLowerCase();
-  document.querySelectorAll("#reg tr, #inter tr, #prov tr").forEach((tr, i) => { if (!tr.querySelector("th")) tr.hidden = !tr.textContent.toLowerCase().includes(v); }); };
+  all().forEach(d => { d.hidden = !d.textContent.toLowerCase().includes(v); if (v && !d.hidden) d.open = false; });
+  document.querySelectorAll(".group").forEach(g => g.hidden = ![...g.querySelectorAll("details.rule")].some(d => !d.hidden)); };
 </script>
-<footer><img src="../assets/media/logo-mark.png" alt="Smart City logo" width="16" height="30"><span>IS 201 · Smart City Surveillance Ethics Simulator · All weights are hypothetical placeholders for classroom discussion.</span></footer>
+<footer><div class="fl"><img src="../assets/media/logo-mark.png" alt="Smart City logo" width="16" height="30"><span>IS 201 · Group ETechs · Weights are hypothetical, for classroom discussion.</span></div>
+<nav aria-label="Footer"><a href="../pages/simulator.html">Simulator</a><a href="../pages/methodology.html">Method</a><a href="../pages/ai-attribution.html">References</a><a href="https://github.com/GlitchClyde/mis-smart-city-surveillance-simulator">GitHub</a></nav></footer>
 <script src="../assets/js/main.js"></script>
 </body>
 </html>
