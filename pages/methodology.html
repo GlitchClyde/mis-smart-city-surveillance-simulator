@@ -1,13 +1,30 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How the Model Works</title><link rel="stylesheet" href="../assets/css/style.css"></head><body>
-<header><span class="brand">IS 201 · Smart City Surveillance Ethics Simulator</span><nav aria-label="Main"><a href="../index.html">1. Home</a><a href="../pages/simulator.html">2. Simulator</a><a href="../pages/methodology.html" class="on">3. How the Model Works</a><a href="../pages/ai-attribution.html">4. References, AI Use &amp; Contributions</a></nav></header>
-<main class="wide"><h1>How the Model Works</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000068">
+<title>How the Model Works</title>
+<link rel="icon" type="image/png" href="../assets/media/favicon.png">
+<link rel="apple-touch-icon" href="../assets/media/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="../index.html"><img src="../assets/media/logo-mark.png" alt="Smart City logo" width="22" height="40"><span>Smart City <b>Ethics Simulator</b></span></a>
+<nav aria-label="Main"><a href="../index.html">1. Home</a><a href="../pages/simulator.html">2. Simulator</a><a href="../pages/methodology.html" class="on" aria-current="page">3. How the Model Works</a><a href="../pages/ai-attribution.html">4. References &amp; AI Use</a></nav></header>
+<main id="main"><h1>How the Model Works</h1>
 <p class="lead">Every indicator starts at 50. Each selected option fires rules that add or subtract points, interaction rules add adjustments for certain combinations, and scores are clamped to 0–100 and rounded. The engine is deterministic: the same choices always give the same scores. The rules below are the group's <strong>Rule Register</strong>; the same table is in <code>docs/rule-register-sources.md</code>.</p>
 <h2>Grade key</h2>
 <p class="note todo">Our reading of the grades; the group should confirm. A = empirical study evidence. B = law, regulation or professional code. C = guidance or reasoned inference with weaker direct support.</p>
 <h2>Rule Register</h2>
-<div class="tablewrap"><table id="reg"></table></div>
+<input class="search" id="q" type="search" placeholder="Filter rules (try: privacy, facial, I3, B)" aria-label="Filter rules">
+<div class="tablewrap"><table id="reg" class="regw"></table></div>
 <h2>Interactions</h2>
-<div class="tablewrap"><table id="inter"></table></div>
+<div class="tablewrap"><table id="inter" class="regw"></table></div>
 <p class="note" id="pending"></p>
 <h2>How weights were set</h2>
 <p>All point values are the group's <strong>hypothetical, ordinal judgements</strong>. They are not fitted to data. The <em>direction</em> of each rule comes from the cited evidence, while the <em>size</em> is a judgement. Sizes use four tiers so that rules can be compared:</p>
@@ -16,7 +33,7 @@
 <li><strong>Moderate (6 to 10 points).</strong> Clear effects with direct support or a clear mechanism.</li>
 <li><strong>Strong (12 to 18 points).</strong> Large effects, or effects that fall on people who are already disadvantaged.</li>
 <li><strong>Severe (20 to 25 points).</strong> The largest single effect on an indicator, reserved for the most intrusive option or the strongest safeguard.</li></ul>
-<p>Within a variable, options are ordered by how much they affect the indicator, and the least intrusive option is the reference point. For example, facial recognition (-25 Privacy) is about twice behavior analytics (-12) because it identifies a person directly instead of inferring behavior, and independent audit plus warrant (+20 Governance) is the strongest governance rule because it adds an outside check. Rules with only indirect evidence (grade C) are kept smaller. The last two columns of each table give the reasoning for each rule and the course concepts it applies.</p>
+<p>Within a variable, options are ordered by how much they affect the indicator, and the least intrusive option is the reference point. For example, facial recognition (-25 Privacy) is about twice behavior analytics (-12) because it identifies a person directly instead of inferring behavior, and independent audit plus warrant (+20 Governance) is the strongest governance rule because it adds an outside check. Rules with only indirect evidence (grade C) are kept smaller. The <em>Weight reasoning</em> and <em>Course concepts</em> columns of each table give the reasoning for each rule and the course concepts it applies.</p>
 <p class="note">Provisional rules use the same tiers but have no sourced rationale yet, so they are listed separately below.</p>
 <h2>Provisional rules</h2>
 <p class="note">These cover indicator effects the Register does not address yet. They are placeholders, not verified evidence. Where only part of a rule is registered, the provisional row shows just the remaining indicators.</p>
@@ -34,24 +51,32 @@
 <li><strong>Not a recommendation.</strong> Scores support discussion and are not a policy verdict.</li></ul>
 </main>
 <script src="../engine/scoring.js"></script>
-
 <script>
 const E = Engine, sg = n => (n > 0 ? "+" : "") + n;
 const link = s => `<a href="${s[1]}">${s[0]}</a>`, srcs = a => a.map(link).join("<br>");
 const ifs = r => E.VARIABLES[r.v].name + ": " + E.VARIABLES[r.v].options[r.o][0];
 const th = h => `<tr>${h.map(x => `<th>${x}</th>`).join("")}</tr>`;
+const HEAD = ["Rule ID", "IF", "THEN", "Because", "Source", "Grade", "Assumption", "Limitation", "Weight reasoning", "Course concepts", "Owner"];
+const grade = g => `<td class="n"><span class="grade ${g}">${g}</span></td>`;
 const reg = E.RULES.filter(r => r.st === "register");
-document.getElementById("reg").innerHTML = th(["Rule ID", "IF", "THEN", "Because", "Source", "Grade", "Assumption", "Limitation", "Owner"]) +
-  reg.map(r => `<tr><td>${r.id}</td><td>${r.ifT}</td><td>${E.INDICATORS[r.ind].short} ${r.pts === 0 ? "0 (baseline)" : sg(r.pts)}</td><td>${r.because}</td><td>${srcs(r.src)}</td><td class="n"><span class="grade ${r.grade}">${r.grade}</span></td><td>${r.assume}</td><td>${r.limit}</td><td class="todo">${r.owner || "[assign]"}</td></tr>`).join("");
-document.getElementById("inter").innerHTML = th(["Rule ID", "IF", "THEN", "Because", "Source", "Grade", "Assumption", "Limitation", "Owner"]) +
-  E.INTERACTIONS.map(x => `<tr><td>${x.id}</td><td>${x.ifT}</td><td>${x.then}</td><td>${x.because}</td><td>${srcs(x.src)}</td><td class="n"><span class="grade ${x.grade}">${x.grade}</span></td><td>${x.assume}</td><td>${x.limit}</td><td class="todo">[assign]</td></tr>`).join("");
+document.getElementById("reg").innerHTML = th(HEAD) +
+  reg.map(r => `<tr><td>${r.id}</td><td>${r.ifT}</td><td>${E.INDICATORS[r.ind].short} ${r.pts === 0 ? "0 (baseline)" : sg(r.pts)}</td><td>${r.because}</td><td>${srcs(r.src)}</td>${grade(r.grade)}<td>${r.assume}</td><td>${r.limit}</td><td>${r.wt || ""}</td><td>${r.concepts || ""}</td><td class="todo">${r.owner || "[assign]"}</td></tr>`).join("");
+document.getElementById("inter").innerHTML = th(HEAD) +
+  E.INTERACTIONS.map(x => `<tr><td>${x.id}</td><td>${x.ifT}</td><td>${x.then}</td><td>${x.because}</td><td>${srcs(x.src)}</td>${grade(x.grade)}<td>${x.assume}</td><td>${x.limit}</td><td>${x.wt || ""}</td><td>${x.concepts || ""}</td><td class="todo">[assign]</td></tr>`).join("");
 document.getElementById("pending").textContent = "Not yet in the Register: " + E.PENDING.join("; ") + ".";
+const prov = E.RULES.filter(r => r.st === "provisional");
 document.getElementById("prov").innerHTML = th(["Rule ID", "IF", "THEN (Equity, Gov., Sustain., Privacy, Safety)", "Reason"]) +
-  E.RULES.filter(r => r.st === "provisional").map(r => `<tr><td>${r.id}</td><td>${ifs(r)}</td><td>${r.d.map(sg).join(", ")}</td><td>${r.because}</td></tr>`).join("");
+  prov.map(r => `<tr><td>${r.id}</td><td>${ifs(r)}</td><td>${r.d.map(sg).join(", ")}</td><td>${r.because}</td></tr>`).join("");
+// Numbers quoted in the limitations list are computed from the engine, so they never go stale.
+let floor = 0, total = 0; const sizes = E.VARIABLES.map(v => v.options.length);
+(function walk(i, s) { if (i === sizes.length) { total++; if (E.compute(s).scores[3] === 0) floor++; return; }
+  for (let o = 0; o < sizes[i]; o++) walk(i + 1, s.concat(o)); })(0, []);
+document.getElementById("floorCount").textContent = floor + " of the " + total;
+document.getElementById("provCount").textContent = prov.length;
+document.getElementById("q").oninput = e => { const v = e.target.value.toLowerCase();
+  document.querySelectorAll("#reg tr, #inter tr, #prov tr").forEach((tr, i) => { if (!tr.querySelector("th")) tr.hidden = !tr.textContent.toLowerCase().includes(v); }); };
 </script>
-  
-<footer>
-  <img src="../assets/media/logo.png" alt="Smart City"><span>IS 201 · Smart City Surveillance Ethics Simulator · All weights are hypothetical placeholders for classroom discussion.</span>
-</footer>
-  <script src="../assets/js/main.js">
-    </script></body></html>
+<footer><img src="../assets/media/logo-mark.png" alt="Smart City logo" width="16" height="30"><span>IS 201 · Smart City Surveillance Ethics Simulator · All weights are hypothetical placeholders for classroom discussion.</span></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
