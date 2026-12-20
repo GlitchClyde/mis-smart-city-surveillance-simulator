@@ -69,7 +69,7 @@ Also cover chilling effects (e.g., Penney's study on post-2013 behavior changes)
 
 | # | Action | Owner | Due | Status |
 |---|---|---|---|---|
-| 1 | Create public GitHub repo and enable Pages | Member 4 | Dec 1, 2026 | Open |
+| 1 | Create public GitHub repo and enable Pages | Member 4 | Dec 1, 2026 | Done (repository created by Clyde) |
 | 2 | Draft the Rule Register skeleton | Member 3 | Dec 1, 2026 | Open |
 | 3 | Research streams R1 to R5 (execute literature review & empirical sourcing) | Member 2 (R1, R2), Member 3 (R3), Member 4 (R4), Member 5 (R5) | Dec 3, 2026 | Open |
 | 4 | Set up the contributions and AI-use log | Member 5 | Dec 1, 2026 | Open |
@@ -88,6 +88,34 @@ Also cover chilling effects (e.g., Penney's study on post-2013 behavior changes)
 **Risk Mitigation & Blockers:** High uncertainty on local legislative parameters; mitigated by prioritizing R1 Data Privacy Act (RA 10173) research.
 
 **Next Session:** M2 Rule Review scheduled for Dec 3, 2026.
+
+### A7. Final Meeting Record (Dec 20, 2026)
+
+**Meeting Title:** Final Meeting and Project Delivery | **Date:** Sunday, Dec 20, 2026, 10:00 AM (GMT+8) | **Attendees:** Clyde, Dean, Rizahtin, Jezreel | **Absent:** Francis
+
+**Executive Summary:** Held the final group meeting before submission. The group's presentation video was recorded and uploaded, and the site, repository and documentation were prepared for hand-in.
+
+**Deliverables:**
+
+| Deliverable | Status / link |
+|---|---|
+| Presentation and demo video | Uploaded: https://youtu.be/itG-kRgvxaU (embedded on the Home page) |
+| Live site (GitHub Pages) | https://glitchclyde.github.io/mis-smart-city-surveillance-simulator/ |
+| Repository | https://github.com/GlitchClyde/mis-smart-city-surveillance-simulator |
+| Rule Register and documentation | In the repository under `docs/` |
+
+**Video segments delivered:**
+
+| Member | Segment |
+|---|---|
+| Dean | Decision variables, indicators and scoring |
+| Rizahtin | Rules, evidence and interaction I1 |
+| Clyde | Live demo of the simulator |
+| Jezreel | Ethical insights, limitations and closing |
+
+Francis did not appear in the video.
+
+**Next step:** Final submission on Dec 20, 2026, 11:59 PM (GMT+8). Clyde (Leader / QA) submits.
 
 ## Part B. Model Specification
 
