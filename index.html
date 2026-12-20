@@ -54,8 +54,16 @@ set("rules", E.RULES.filter(r => r.st === "register").length + E.INTERACTIONS.le
 set("combos", E.VARIABLES.reduce((n, v) => n * v.options.length, 1));
 
 const VIDEO_ID = "itG-kRgvxaU";
-if (VIDEO_ID) document.getElementById("video").innerHTML =
-  `<iframe src="https://www.youtube-nocookie.com/embed/${VIDEO_ID}" title="Group presentation and demo" allowfullscreen></iframe>`;
+const container = document.getElementById("video");
+
+if (container && /^[A-Za-z0-9_-]{11}$/.test(VIDEO_ID)) {
+  const iframe = document.createElement("iframe");
+  iframe.src = `https://www.youtube-nocookie.com/embed/${VIDEO_ID}`;
+  iframe.title = "Group presentation and demo";
+  iframe.allowFullscreen = true;
+  container.replaceChildren(iframe);
+}
+  
 </script>
 <footer><div class="fl"><img src="assets/media/logo-mark.png" alt="Smart City logo" width="16" height="30"><span>IS 201 · Group ETechs · Weights are hypothetical, for classroom discussion.</span></div>
 <nav aria-label="Footer"><a href="pages/simulator.html">Simulator</a><a href="pages/methodology.html">Method</a><a href="pages/ai-attribution.html">References</a><a href="https://github.com/GlitchClyde/mis-smart-city-surveillance-simulator">GitHub</a></nav></footer>
