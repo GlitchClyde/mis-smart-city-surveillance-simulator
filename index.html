@@ -1,66 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000068">
-<title>Smart City Surveillance Ethics Simulator</title>
-<link rel="icon" type="image/png" href="assets/media/favicon.png">
-<link rel="apple-touch-icon" href="assets/media/logo-mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000068">
+  <title>Smart City Surveillance Ethics Simulator</title>
+  <link rel="icon" type="image/png" href="assets/media/favicon.png">
+  <link rel="apple-touch-icon" href="assets/media/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="brand" href="index.html"><img src="assets/media/logo-mark.png" alt="Smart City logo" width="22" height="40"><span>Smart City <b>Ethics Simulator</b></span></a>
-<nav aria-label="Main"><a href="index.html" class="on" aria-current="page">1. Home</a><a href="pages/simulator.html">2. Simulator</a><a href="pages/methodology.html">3. How the Model Works</a><a href="pages/ai-attribution.html">4. References &amp; AI Use</a></nav></header>
-<main id="main">
-<section class="hero"><span class="blob b1"></span><span class="blob b2"></span>
-<div><span class="eyebrow">IS 201 · Technology and Society</span>
-<h1>Smart City <span class="grad">Surveillance</span> Ethics Simulator</h1>
-<p class="lead">Six design choices, five consequences. See who gains and who loses when a city adds AI cameras.</p>
-<div class="cta"><a class="btn primary" href="pages/simulator.html">Open the simulator</a><a class="btn ghost" href="pages/methodology.html">How it works</a></div></div>
-<div class="card logocard"><img src="assets/media/logo.png" alt="Smart City logo" width="380" height="260"></div></section>
-<div class="stats"><div class="card stat"><b data-s="vars">6</b><span>decisions</span></div><div class="card stat"><b data-s="ind">5</b><span>indicators</span></div><div class="card stat"><b data-s="rules">30</b><span>sourced rules</span></div><div class="card stat"><b data-s="combos">729</b><span>scenarios</span></div></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="index.html">
+      <img src="assets/media/logo-mark.png" alt="Smart City logo" width="22" height="40">
+      <span>Smart City <b>Ethics Simulator</b></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="index.html" class="on" aria-current="page">1. Home</a>
+      <a href="pages/simulator.html">2. Simulator</a>
+      <a href="pages/methodology.html">3. How the Model Works</a>
+      <a href="pages/ai-attribution.html">4. References &amp; AI Use</a>
+    </nav>
+  </header>
 
-<div class="sec-head"><span class="kicker">The case</span><h2>Scenario overview</h2></div>
-<div class="cols3">
-<div class="card hov"><h3>Context</h3><p class="mini">A city is weighing AI cameras in public spaces for safety. What they detect, how long footage is kept, who oversees them and how they are powered decide who is protected, who is watched and who pays.</p></div>
-<div class="card hov"><h3>Why it matters</h3><p class="mini">Cameras sit where safety, privacy, fairness and democratic control meet. Face-recognition error rates differ across groups, crime evidence is mixed, and computing has an energy cost.</p></div>
-<div class="card hov"><h3>Who is affected</h3><p style="margin-top:10px"><span class="pill">Residents</span><span class="pill">At-risk groups</span><span class="pill">Police and responders</span><span class="pill">Officials and courts</span><span class="pill">Vendors</span><span class="pill">Environment</span></p></div></div>
+  <main id="main">
+    <section class="hero">
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <div>
+        <span class="eyebrow">IS 201 · Technology and Society</span>
+        <h1>Smart City <span class="grad">Surveillance</span> Ethics Simulator</h1>
+        <p class="lead">Six design choices, five consequences. See who gains and who loses when a city adds AI cameras.</p>
+        <div class="cta">
+          <a class="btn primary" href="pages/simulator.html">Open the simulator</a>
+          <a class="btn ghost" href="pages/methodology.html">How it works</a>
+        </div>
+      </div>
+      <div class="card logocard">
+        <img src="assets/media/logo.png" alt="Smart City logo" width="380" height="260">
+      </div>
+    </section>
 
-<div class="sec-head"><span class="kicker">Try it</span><h2>How the simulator works</h2></div>
-<ol class="steps"><li><b>Pick a preset</b><br><span class="note">Balanced, dragnet or minimal pilot.</span></li><li><b>Change a decision</b><br><span class="note">Rules fire and the indicators move.</span></li><li><b>Read the trade-offs</b><br><span class="note">Who gains, who loses, which rules applied.</span></li></ol>
+    <div class="stats">
+      <div class="card stat"><b data-s="vars">6</b><span>decisions</span></div>
+      <div class="card stat"><b data-s="ind">5</b><span>indicators</span></div>
+      <div class="card stat"><b data-s="rules">30</b><span>sourced rules</span></div>
+      <div class="card stat"><b data-s="combos">729</b><span>scenarios</span></div>
+    </div>
 
-<div class="sec-head"><span class="kicker">Watch</span><h2>Presentation and demo</h2></div>
-<div class="video" id="video"><span>Video unavailable. <a href="https://youtu.be/itG-kRgvxaU">Watch on YouTube</a></span></div>
-<p class="note" style="margin-top:12px">Presenters: Dean Reight F. Billedo, Rizahtin Camama, Clyde Justine C. Nate and Jezreel Sumulat. <a href="https://youtu.be/itG-kRgvxaU">Watch on YouTube</a></p>
+    <div class="sec-head"><span class="kicker">The case</span><h2>Scenario overview</h2></div>
+    <div class="cols3">
+      <div class="card hov">
+        <h3>Context</h3>
+        <p class="mini">A city is weighing AI cameras in public spaces for safety. What they detect, how long footage is kept, who oversees them and how they are powered decide who is protected, who is watched and who pays.</p>
+      </div>
+      <div class="card hov">
+        <h3>Why it matters</h3>
+        <p class="mini">Cameras sit where safety, privacy, fairness and democratic control meet. Face-recognition error rates differ across groups, crime evidence is mixed, and computing has an energy cost.</p>
+      </div>
+      <div class="card hov">
+        <h3>Who is affected</h3>
+        <p style="margin-top:10px">
+          <span class="pill">Residents</span>
+          <span class="pill">At-risk groups</span>
+          <span class="pill">Police and responders</span>
+          <span class="pill">Officials and courts</span>
+          <span class="pill">Vendors</span>
+          <span class="pill">Environment</span>
+        </p>
+      </div>
+    </div>
 
-<div class="sec-head"><span class="kicker">Group ETechs</span><h2>Meet the team</h2><p>Reach us at our UP email addresses.</p></div>
-<div class="team"><article class="card person"><img class="avatar" src="assets/media/team/clyde.jpg" alt="Photo of Clyde Justine C. Nate" width="112" height="112" loading="lazy"><h3>Clyde Justine C. Nate</h3><span class="role">Main developer · Repo owner</span><a class="mail" href="mailto:%63%63%6e%61%74%65%40%75%70%2e%65%64%75%2e%70%68">&#99;&#99;&#110;&#97;&#116;&#101;&#64;&#117;&#112;&#46;&#101;&#100;&#117;&#46;&#112;&#104;</a><a class="gh" href="https://github.com/GlitchClyde">@GlitchClyde</a></article>
-<article class="card person"><img class="avatar" src="assets/media/team/dean.jpg" alt="Photo of Dean Reight F. Billedo" width="112" height="112" loading="lazy"><h3>Dean Reight F. Billedo</h3><span class="role">Co-developer · Model design</span><a class="mail" href="mailto:%64%72%62%69%6c%6c%65%64%6f%40%75%70%2e%65%64%75%2e%70%68">&#100;&#114;&#98;&#105;&#108;&#108;&#101;&#100;&#111;&#64;&#117;&#112;&#46;&#101;&#100;&#117;&#46;&#112;&#104;</a><a class="gh" href="https://github.com/deanbilledo">@deanbilledo</a></article>
-<article class="card person"><img class="avatar" src="assets/media/team/rizahtin.jpg" alt="Photo of Rizahtin Camama" width="112" height="112" loading="lazy"><h3>Rizahtin Camama</h3><span class="role">Content · Research</span><a class="mail" href="mailto:%72%62%63%61%6d%61%6d%61%40%75%70%2e%65%64%75%2e%70%68">&#114;&#98;&#99;&#97;&#109;&#97;&#109;&#97;&#64;&#117;&#112;&#46;&#101;&#100;&#117;&#46;&#112;&#104;</a><a class="gh" href="https://github.com/rzbngkr-hub">@rzbngkr-hub</a></article>
-<article class="card person"><img class="avatar" src="assets/media/team/jezreel.jpg" alt="Photo of Jezreel Sumulat" width="112" height="112" loading="lazy"><h3>Jezreel Sumulat</h3><span class="role">Minimal development</span><a class="mail" href="mailto:%6a%6d%73%75%6d%75%6c%61%74%40%75%70%2e%65%64%75%2e%70%68">&#106;&#109;&#115;&#117;&#109;&#117;&#108;&#97;&#116;&#64;&#117;&#112;&#46;&#101;&#100;&#117;&#46;&#112;&#104;</a><a class="gh" href="https://github.com/x0Jezreel0X">@x0Jezreel0X</a></article>
-<article class="card person"><img class="avatar" src="assets/media/team/francis.jpg" alt="Photo of Francis Gamo" width="112" height="112" loading="lazy"><h3>Francis Gamo</h3><span class="role">Minimal contribution</span><a class="mail" href="mailto:%66%64%67%61%6d%6f%40%75%70%2e%65%64%75%2e%70%68">&#102;&#100;&#103;&#97;&#109;&#111;&#64;&#117;&#112;&#46;&#101;&#100;&#117;&#46;&#112;&#104;</a><a class="gh" href="https://github.com/francisgamo">@francisgamo</a></article></div>
-</main>
-<script src="engine/scoring.js"></script>
-<script>
-// Stats come from the scoring engine so they always match the rules.
-const E = window.Engine;
-const set = (k, v) => { const el = document.querySelector('[data-s="' + k + '"]'); if (el) el.textContent = v; };
-set("vars", E.VARIABLES.length);
-set("ind", E.INDICATORS.length);
-set("rules", E.RULES.filter(r => r.st === "register").length + E.INTERACTIONS.length);
-set("combos", E.VARIABLES.reduce((n, v) => n * v.options.length, 1));
-// Paste your YouTube video ID here (the part after v= in the link). Public or unlisted both work.
-const VIDEO_ID = "itG-kRgvxaU";
-if (VIDEO_ID) document.getElementById("video").innerHTML =
-  `<iframe src="https://www.youtube-nocookie.com/embed/${VIDEO_ID}" title="Group presentation and demo" allowfullscreen></iframe>`;
-</script>
-<footer><div class="fl"><img src="assets/media/logo-mark.png" alt="Smart City logo" width="16" height="30"><span>IS 201 · Group ETechs · Weights are hypothetical, for classroom discussion.</span></div>
-<nav aria-label="Footer"><a href="pages/simulator.html">Simulator</a><a href="pages/methodology.html">Method</a><a href="pages/ai-attribution.html">References</a><a href="https://github.com/GlitchClyde/mis-smart-city-surveillance-simulator">GitHub</a></nav></footer>
-<script src="assets/js/main.js"></script>
+    <div class="sec-head"><span class="kicker">Try it</span><h2>How the simulator works</h2></div>
+    <ol class="steps">
+      <li><b>Pick a preset</b><br><span class="note">Balanced, dragnet or minimal pilot.</span></li>
+      <li><b>Change a decision</b><br><span class="note">Rules fire and the indicators move.</span></li>
+      <li><b>Read the trade-offs</b><br><span class="note">Who gains, who loses, which rules applied.</span></li>
+    </ol>
+
+    <div class="sec-head"><span class="kicker">Watch</span><h2>Presentation and demo</h2></div>
+    <div class="video" id="video"><span>Video unavailable. <a href="https://youtu.be/itG-kRgvxaU">Watch on YouTube</a></span></div>
+    <p class="note" style="margin-top:12px">
+      Presenters: Dean Reight F. Billedo, Rizahtin Camama, Clyde Justine C. Nate and Jezreel Sumulat.
+      <a href="https://youtu.be/itG-kRgvxaU">Watch on YouTube</a> ·
+      <a href="assets/media/presentation.mp4" download="presentation.mp4">Download a copy (MP4)</a>
+    </p>
+
+    <div class="sec-head"><span class="kicker">Group ETechs</span><h2>Meet the team</h2><p>Reach us at our UP email addresses.</p></div>
+    <div class="team">
+      <article class="card person">
+        <img class="avatar" src="assets/media/team/clyde.jpg" alt="Photo of Clyde Justine C. Nate" width="112" height="112" loading="lazy">
+        <h3>Clyde Justine C. Nate</h3>
+        <span class="role">Main developer · Repo owner</span>
+        <a class="mail" href="mailto:%63%63%6e%61%74%65%40%75%70%2e%65%64%75%2e%70%68">&#99;&#99;&#110;&#97;&#116;&#101;&#64;&#117;&#112;&#46;&#101;&#100;&#117;&#46;&#112;&#104;</a>
+        <a class="gh" href="https://github.com/GlitchClyde">@GlitchClyde</a>
+      </article>
+      <article class="card person">
+        <img class="avatar" src="assets/media/team/dean.jpg" alt="Photo of Dean Reight F. Billedo" width="112" height="112" loading="lazy">
+        <h3>Dean Reight F. Billedo</h3>
+        <span class="role">Co-developer · Model design</span>
+        <a class="mail" href="mailto:%64%72%62%69%6c%6c%65%64%6f%40%75%70%2e%65%64%75%2e%70%68">&#100;&#114;&#98;&#105;&#108;&#108;&#101;&#100;&#111;&#64;&#117;&#112;&#46;&#101;&#100;&#117;&#46;&#112;&#104;</a>
+        <a class="gh" href="https://github.com/deanbilledo">@deanbilledo</a>
+      </article>
+      <article class="card person">
+        <img class="avatar" src="assets/media/team/rizahtin.jpg" alt="Photo of Rizahtin Camama" width="112" height="112" loading="lazy">
+        <h3>Rizahtin Camama</h3>
+        <span class="role">Content · Research</span>
+        <a class="mail" href="mailto:%72%62%63%61%6d%61%6d%61%40%75%70%2e%65%64%75%2e%70%68">&#114;&#98;&#99;&#97;&#109;&#97;&#109;&#97;&#64;&#117;&#112;&#46;&#101;&#100;&#117;&#46;&#112;&#104;</a>
+        <a class="gh" href="https://github.com/rzbngkr-hub">@rzbngkr-hub</a>
+      </article>
+      <article class="card person">
+        <img class="avatar" src="assets/media/team/jezreel.jpg" alt="Photo of Jezreel Sumulat" width="112" height="112" loading="lazy">
+        <h3>Jezreel Sumulat</h3>
+        <span class="role">Minimal development</span>
+        <a class="mail" href="mailto:%6a%6d%73%75%6d%75%6c%61%74%40%75%70%2e%65%64%75%2e%70%68">&#106;&#109;&#115;&#117;&#109;&#117;&#108;&#97;&#116;&#64;&#117;&#112;&#46;&#101;&#100;&#117;&#46;&#112;&#104;</a>
+        <a class="gh" href="https://github.com/x0Jezreel0X">@x0Jezreel0X</a>
+      </article>
+      <article class="card person">
+        <img class="avatar" src="assets/media/team/francis.jpg" alt="Photo of Francis Gamo" width="112" height="112" loading="lazy">
+        <h3>Francis Gamo</h3>
+        <span class="role">Minimal contribution</span>
+        <a class="mail" href="mailto:%66%64%67%61%6d%6f%40%75%70%2e%65%64%75%2e%70%68">&#102;&#100;&#103;&#97;&#109;&#111;&#64;&#117;&#112;&#46;&#101;&#100;&#117;&#46;&#112;&#104;</a>
+        <a class="gh" href="https://github.com/francisgamo">@francisgamo</a>
+      </article>
+    </div>
+  </main>
+
+  <script src="engine/scoring.js"></script>
+  <script>
+    const E = window.Engine;
+    const set = (k, v) => {
+      const el = document.querySelector('[data-s="' + k + '"]');
+      if (el) el.textContent = v;
+    };
+    set("vars", E.VARIABLES.length);
+    set("ind", E.INDICATORS.length);
+    set("rules", E.RULES.filter(r => r.st === "register").length + E.INTERACTIONS.length);
+    set("combos", E.VARIABLES.reduce((n, v) => n * v.options.length, 1));
+    const VIDEO_ID = "itG-kRgvxaU";
+    if (VIDEO_ID) {
+      document.getElementById("video").innerHTML =
+        `<iframe src="https://www.youtube-nocookie.com/embed/${VIDEO_ID}" title="Group presentation and demo" allowfullscreen></iframe>`;
+    }
+  </script>
+
+  <footer>
+    <div class="fl">
+      <img src="assets/media/logo-mark.png" alt="Smart City logo" width="16" height="30">
+      <span>IS 201 · Group ETechs · Weights are hypothetical, for classroom discussion.</span>
+    </div>
+    <nav aria-label="Footer">
+      <a href="pages/simulator.html">Simulator</a>
+      <a href="pages/methodology.html">Method</a>
+      <a href="pages/ai-attribution.html">References</a>
+      <a href="https://github.com/GlitchClyde/mis-smart-city-surveillance-simulator">GitHub</a>
+    </nav>
+  </footer>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
