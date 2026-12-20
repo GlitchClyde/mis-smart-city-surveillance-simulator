@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000068">
-<title>References, AI Disclosure and Contributions</title>
+<title>References, AI Use and Contributions</title>
 <link rel="icon" type="image/png" href="../assets/media/favicon.png">
 <link rel="apple-touch-icon" href="../assets/media/logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,12 +13,13 @@
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="../index.html"><img src="../assets/media/logo-mark.png" alt="Smart City logo" width="22" height="40"><span>Smart City <b>Ethics Simulator</b></span></a>
 <nav aria-label="Main"><a href="../index.html">1. Home</a><a href="../pages/simulator.html">2. Simulator</a><a href="../pages/methodology.html">3. How the Model Works</a><a href="../pages/ai-attribution.html" class="on" aria-current="page">4. References &amp; AI Use</a></nav></header>
 <main id="main">
-<span class="kicker">Sources and Transparency</span>
+<span class="kicker">Sources and transparency</span>
 <h1>References, AI Use &amp; Contributions</h1>
-<div class="sec-head"><h2>References</h2><p class="todo">Verify each entry and section number against the original before submitting.</p></div>
+<div class="sec-head"><h2>References</h2></div>
 <div class="card"><ul class="refs">
 <li>Republic of the Philippines. (2012). <a href="https://privacy.gov.ph/data-privacy-act/#w3">Republic Act No. 10173, Data Privacy Act of 2012</a>.</li>
 <li>National Privacy Commission. (2024). <a href="https://privacy.gov.ph/wp-content/uploads/2024/08/NPC-Circular-No.-2024-02-CCTV-Systems.pdf">NPC Circular No. 2024-02 (CCTV Systems)</a>.</li>
@@ -41,43 +42,12 @@
 
 <div class="sec-head"><h2>Declaration of AI use</h2><p>Full log: <code>docs/ai-usage-log.md</code></p></div>
 <div class="tablewrap"><table><tr><th>Tool</th><th>Task</th><th>How we verified it</th></tr>
-<tr><td>Claude (Anthropic, Claude Sonnet 5.5)</td><td>Repository structure, page layouts and visual design, first scoring engine and rule register page</td><td>Calibrated and tested the website with each interactiion and compare other history in the towards the changes and debugged it with the group</td></tr>
+<tr><td>Claude (Anthropic)</td><td>Repository structure, page layouts and visual design, first scoring engine and rule register page</td><td>Tested by the group on the live site. Page loading, links and scores were also checked against the rule data in <code>engine/scoring.js</code> during development.</td></tr>
 <tr><td>Claude (Anthropic, Claude Sonnet 5.5)</td><td>Reviewed the engine, ran all 729 combinations, drafted I2, I4, I5, rule wording, rationales and limitations, and summarised sources</td><td>Re-ran all combinations before and after each change, tested every preset, checked the console and read the cited sources (Dean's entry in the log).</td></tr>
+<tr><td>AI-generated first prototype (Jezreel)</td><td>Initial prototype of the simulator interface</td><td>Used as a visual reference only. The site and the scoring engine were rebuilt around the group's Rule Register.</td></tr></table></div>
 
-<div class="tablewrap">
-  <table>
-    <tr>
-      <th>Member</th>
-      <th>Contribution</th>
-    </tr>
-    <tr>
-      <td>
-      <div class="who">
-      <img src="../assets/media/team/clyde.jpg" alt="" width="40" height="40">
-      <span><strong>Clyde Justine C. Nate</strong><br><span class="note">@GlitchClyde</span>
-      </span></div></td>
-      <td>Main developer. Created the repository, built the site and simulator, debugged and modified the model with Dean. Group leader, QA and video.</td></tr><tr>
-      <td>
-      <div class="who">
-      <img src="../assets/media/team/dean.jpg" alt="" width="40" height="40">
-      <span><strong>Dean Reight F. Billedo</strong><br><span class="note">@deanbilledo</span>
-      </span></div></td>
-      <td>Co-developer and model designer. Modified the model with Clyde, reviewed and tested the engine, and drafted I2, I4, I5, the rule wording and limitations.</td></tr><tr><td>
-      <div class="who">
-      <img src="../assets/media/team/rizahtin.jpg" alt="" width="40" height="40">
-      <span><strong>Rizahtin Camama</strong><br><span class="note">@rzbngkr-hub</span></span></div></td>
-      <td>Content and research lead. Evidence and ethics research and the written content.</td></tr><tr><td>
-      <div class="who">
-      <img src="../assets/media/team/jezreel.jpg" alt="" width="40" height="40">
-      <span><strong>Jezreel Sumulat</strong><br><span class="note">@x0Jezreel0X</span></span></div></td>
-      <td>Development contribution. Created one branch in the repository in Github as reference for the skeleton of the website</td></tr><tr><td>
-      <div class="who">
-      <img src="../assets/media/team/francis.jpg" alt="" width="40" height="40">
-      <span><strong>Francis Gamo</strong><br><span class="note">@francisgamo</span></span></div></td>
-      <td>Contribution. Shown interest in creating the website.</td>
-      </tr>
-  </table>
-</div>
+<div class="sec-head"><h2>Who did what</h2><p>Repository created by Clyde. Commit history is on <a href="https://github.com/GlitchClyde/mis-smart-city-surveillance-simulator">GitHub</a>.</p></div>
+<div class="tablewrap"><table><tr><th>Member</th><th>Contribution</th></tr><tr><td><div class="who"><img src="../assets/media/team/clyde.jpg" alt="" width="40" height="40"><span><strong>Clyde Justine C. Nate</strong><br><span class="note">@GlitchClyde</span></span></div></td><td>Main developer; created and owns the repository. Set up GitHub Pages, built and maintained the website and simulator, and modified the model together with Dean. Group leader and QA. In the video: presented the live demo.</td></tr><tr><td><div class="who"><img src="../assets/media/team/dean.jpg" alt="" width="40" height="40"><span><strong>Dean Reight F. Billedo</strong><br><span class="note">@deanbilledo</span></span></div></td><td>Co-developer and model designer. Modified the model and site with Clyde, reviewed and tested the scoring engine, and drafted interactions I2, I4 and I5, the rule wording, weight rationales and limitations. In the video: explained the decision variables, indicators and scoring.</td></tr><tr><td><div class="who"><img src="../assets/media/team/rizahtin.jpg" alt="" width="40" height="40"><span><strong>Rizahtin Camama</strong><br><span class="note">@rzbngkr-hub</span></span></div></td><td>Content and research lead. Researched the evidence and ethics behind the rules and wrote the written content of the site. In the video: presented the rules, evidence and interaction I1.</td></tr><tr><td><div class="who"><img src="../assets/media/team/jezreel.jpg" alt="" width="40" height="40"><span><strong>Jezreel Sumulat</strong><br><span class="note">@x0Jezreel0X</span></span></div></td><td>Minimal development contribution. In the video: presented the ethical insights, limitations and closing.</td></tr><tr><td><div class="who"><img src="../assets/media/team/francis.jpg" alt="" width="40" height="40"><span><strong>Francis Gamo</strong><br><span class="note">@francisgamo</span></span></div></td><td>Minimal contribution. Did not appear in the video.</td></tr></table></div>
 </main>
 <footer><div class="fl"><img src="../assets/media/logo-mark.png" alt="Smart City logo" width="16" height="30"><span>IS 201 · Group ETechs · Weights are hypothetical, for classroom discussion.</span></div>
 <nav aria-label="Footer"><a href="../pages/simulator.html">Simulator</a><a href="../pages/methodology.html">Method</a><a href="../pages/ai-attribution.html">References</a><a href="https://github.com/GlitchClyde/mis-smart-city-surveillance-simulator">GitHub</a></nav></footer>
