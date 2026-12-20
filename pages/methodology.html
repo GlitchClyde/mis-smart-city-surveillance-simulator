@@ -20,7 +20,7 @@
 <span class="kicker">Method</span>
 <h1>How the model works</h1>
 <p class="lead">Each choice fires rules that add or subtract points from a neutral 50. The same choices always give the same scores.</p>
-<div class="legend"><b>Evidence grade</b><span><i class="grade A">A</i> Empirical study</span><span><i class="grade B">B</i> Law or professional code</span><span><i class="grade C">C</i> Guidance or inference</span></div>
+<div class="legend"><b>Evidence grade</b><span><i class="grade A">A</i> Empirical study or measured data</span><span><i class="grade B">B</i> Law, regulation or documented case</span><span><i class="grade C">C</i> Normative or expert judgment</span></div>
 
 <div class="sec-head"><h2>Rule Register</h2><p>Open a rule for its reasoning, sources and limits. Also in <code>docs/rule-register-sources.md</code>.</p></div>
 <div class="tools"><input class="search" id="q" type="search" placeholder="Filter rules (try: privacy, facial, I3, B)" aria-label="Filter rules"><button type="button" id="openAll">Expand all</button><button type="button" id="closeAll">Collapse all</button></div>
@@ -33,7 +33,7 @@
 <div class="sec-head"><h2>Provisional rules</h2><p>These cover indicator effects the Register does not address yet. They are placeholders, not verified evidence. Where only part of a rule is registered, the provisional row shows just the remaining indicators.</p></div>
 <div class="tablewrap"><table id="prov"></table></div>
 
-<div class="sec-head"><h2>Assumptions and limitations</h2></div>
+<div class="sec-head"><h2>Assumptions and limitations</h2><p>Tap a topic to read more.</p></div>
 <details class="acc"><summary>Simplifications</summary><p>Six decisions and five indicators cannot capture local law, budgets, culture, technical quality or how a system is actually run. Effects are added together apart from five interactions. Feedback loops and long-term effects, such as a chilling effect that grows over time or models that improve, are left out.</p></details>
 <details class="acc"><summary>Hypothetical values</summary><p>Every weight is a group judgement and not fitted to data, and the starting score of 50 is a convention, not a measurement. Scores are clamped to 0 to 100. Privacy reaches 0 in <span id="floorCount">a small share of</span> combinations, mostly dragnet-style setups, so differences between very bad setups are hidden.</p></details>
 <details class="acc"><summary>No overall score</summary><p>The simulator shows five separate scores and no total, because adding them would hide the trade-offs. A high score means the model gives that indicator a favorable value, not that the system is good overall. A safety-first view would weight Public Safety Efficacy higher.</p></details>
@@ -51,10 +51,10 @@ const link = s => `<a href="${s[1]}">${s[0]}</a>`, srcs = a => a.map(link).join(
 const ifs = r => E.VARIABLES[r.v].name + ": " + E.VARIABLES[r.v].options[r.o][0];
 const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
 const tone = n => n > 0 ? "pos" : n < 0 ? "neg" : "zero";
-function rule(id, ifT, thenT, tn, g, x) {
+function rule(id, ifT, thenT, tn, g, x, owner) {
   return `<details class="rule"><summary><span class="rid">${id}</span><span>${ifT}</span><span class="then ${tn}">${thenT}</span><span class="grade ${g}">${g}</span></summary><div class="rbody"><dl>` +
     row("Because", x.because) + row("Source", srcs(x.src)) + row("Assumption", x.assume) + row("Limitation", x.limit) +
-    row("Weight reasoning", x.wt) + row("Course concepts", x.concepts) + `</dl></div></details>`;
+    row("Weight reasoning", x.wt) + row("Course concepts", x.concepts) + row("Owner", owner) + `</dl></div></details>`;
 }
 let html = "";
 E.VARIABLES.forEach((v, i) => {
@@ -63,9 +63,9 @@ E.VARIABLES.forEach((v, i) => {
     rule(r.id, r.ifT, `${E.INDICATORS[r.ind].short} ${r.pts === 0 ? "0" : sg(r.pts)}`, tone(r.pts), r.grade, r, r.owner)).join("") + `</div>`;
 });
 html += `<div class="group"><h3 class="group-t">Interactions</h3>` + E.INTERACTIONS.map(x =>
-  rule(x.id, x.ifT, x.then.replace(/ x .*/, " (see rule)"), x.then.includes("-") && !x.then.includes("+") ? "neg" : "pos", x.grade, x, "")).join("") + `</div>`;
+  rule(x.id, x.ifT, x.then.replace(/ x .*/, " (see rule)"), x.then.includes("-") && !x.then.includes("+") ? "neg" : "pos", x.grade, x, x.owner)).join("") + `</div>`;
 document.getElementById("rules").innerHTML = html;
-
+document.getElementById("pending").textContent = "Not yet in the Register: " + E.PENDING.join("; ") + ".";
 const prov = E.RULES.filter(r => r.st === "provisional");
 document.getElementById("prov").innerHTML = `<tr><th>Rule ID</th><th>IF</th><th>THEN (Equity, Gov., Sustain., Privacy, Safety)</th><th>Reason</th></tr>` +
   prov.map(r => `<tr><td>${r.id}</td><td>${ifs(r)}</td><td>${r.d.map(sg).join(", ")}</td><td>${r.because}</td></tr>`).join("");
