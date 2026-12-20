@@ -51,10 +51,10 @@ const link = s => `<a href="${s[1]}">${s[0]}</a>`, srcs = a => a.map(link).join(
 const ifs = r => E.VARIABLES[r.v].name + ": " + E.VARIABLES[r.v].options[r.o][0];
 const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
 const tone = n => n > 0 ? "pos" : n < 0 ? "neg" : "zero";
-function rule(id, ifT, thenT, tn, g, x, owner) {
+function rule(id, ifT, thenT, tn, g, x) {
   return `<details class="rule"><summary><span class="rid">${id}</span><span>${ifT}</span><span class="then ${tn}">${thenT}</span><span class="grade ${g}">${g}</span></summary><div class="rbody"><dl>` +
     row("Because", x.because) + row("Source", srcs(x.src)) + row("Assumption", x.assume) + row("Limitation", x.limit) +
-    row("Weight reasoning", x.wt) + row("Course concepts", x.concepts) + row("Owner", owner || "[assign]") + `</dl></div></details>`;
+    row("Weight reasoning", x.wt) + row("Course concepts", x.concepts) + `</dl></div></details>`;
 }
 let html = "";
 E.VARIABLES.forEach((v, i) => {
